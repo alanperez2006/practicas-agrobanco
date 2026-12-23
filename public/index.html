@@ -16,7 +16,7 @@
     <div class="agro-hero-content">
       <p class="agro-eyebrow">Seguimiento laboral <span></span> Bumeran Perú</p>
       <h1 id="agro-title">Prácticas en<br><em>Agrobanco.</em></h1>
-      <p class="agro-subtitle">Encuentra prácticas de Agrobanco según tu carrera y consulta los requisitos de cada aviso.</p>
+      <p class="agro-subtitle">Explora las prácticas de Agrobanco y compara la afinidad de cada aviso con tu carrera.</p>
       <div class="agro-hero-actions">
         <a class="agro-cta cursor-interaction" href="#agro-explorer">Explorar vacantes <span aria-hidden="true">↓</span></a>
         <a class="agro-history-jump cursor-interaction" href="#agro-history">Ver historial <span aria-hidden="true">↓</span></a>
@@ -45,7 +45,8 @@
           <label class="agro-field"><span>Buscar</span><input class="cursor-interaction" type="search" placeholder="Cargo o requisito" autocomplete="off"></label>
           <label class="agro-field"><span>Carrera</span><select class="cursor-interaction" data-agro-career><option value="">Todas las carreras</option></select></label>
           <label class="agro-field"><span>Tipo de práctica</span><select class="cursor-interaction" data-agro-type><option value="">Todos los tipos</option><option value="pre">Preprofesional</option><option value="pro">Profesional</option></select></label>
-          <label class="agro-field"><span>Ordenar por</span><select class="cursor-interaction" data-agro-sort><option value="recent">Más recientes</option><option value="oldest">Más antiguas</option></select></label>
+          <label class="agro-field" data-agro-affinity-field hidden><span>Afinidad</span><select class="cursor-interaction" data-agro-affinity><option value="">Todas</option><option value="high">Alta</option><option value="medium">Media</option><option value="low">Baja</option></select></label>
+          <label class="agro-field"><span>Ordenar por</span><select class="cursor-interaction" data-agro-sort><option value="affinity" hidden disabled>Mayor afinidad</option><option value="recent" selected>Más recientes</option><option value="oldest">Más antiguas</option></select></label>
         </div>
       </div>
       <p class="agro-results" role="status">Cargando avisos…</p>
@@ -299,7 +300,15 @@
 #agro-careers .agro-card-actions { display:flex; align-items:center; flex-wrap:wrap; gap:.1rem .65rem; }
 #agro-careers .agro-favorite { background:var(--agro-card); color:var(--agro-ink); border:1px solid var(--agro-line); border-radius:9px; min-height:42px; font:650 .83rem "DM Sans",system-ui,sans-serif; padding:.38rem .65rem; }
 #agro-careers .agro-favorite[aria-pressed="true"] { background:var(--agro-tag); }
-@media(max-width:680px) { #agro-careers .agro-filter-fields { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+#agro-careers .agro-filter-fields:has([data-agro-affinity-field]:not([hidden])) {
+  grid-template-columns:minmax(140px,1.2fr) minmax(160px,1.12fr) minmax(115px,.85fr) minmax(85px,.6fr) minmax(115px,.85fr);
+}
+@media(max-width:780px) {
+  #agro-careers .agro-filter-fields,
+  #agro-careers .agro-filter-fields:has([data-agro-affinity-field]:not([hidden])) {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
 @media(max-width:370px) { #agro-careers .agro-job-facts { grid-template-columns:1fr; } }
 
 /* Vacancy card content */
@@ -416,12 +425,27 @@
   let historyLimit = historyStep;
   const search = root.querySelector('input[type=search]');
   const careerSelect = root.querySelector('[data-agro-career]');
+  const affinityField = root.querySelector('[data-agro-affinity-field]');
+  const affinitySelect = root.querySelector('[data-agro-affinity]');
   const practiceSelect = root.querySelector('[data-agro-type]');
   const orderSelect = root.querySelector('[data-agro-sort]');
+  const affinityOrder = orderSelect.querySelector('[value="affinity"]');
   const typeNames = {pre:'Preprofesional',pro:'Profesional',both:'Preprofesional o profesional'};
   const switches = [...root.querySelectorAll('[data-agro-status]')];
   const careerOrder = new Intl.Collator('es-PE');
   const careerDetails = new Map();
+  const careerGroups = [
+    ['ingenieria de sistemas','ingenieria de sistemas de informacion','ingenieria informatica',
+      'ingenieria de software','ciencia de datos','estadistica'],
+    ['economia','ingenieria economica','estadistica','finanzas','contabilidad'],
+    ['administracion','negocios','contabilidad','ingenieria industrial','gestion empresarial','logistica'],
+    ['arquitectura','ingenieria civil','construccion']
+  ];
+  const affinityLevels = {
+    high: {label:'Alta',rank:3},
+    medium: {label:'Media',rank:2},
+    low: {label:'Baja',rank:1}
+  };
   const dateFormat = new Intl.DateTimeFormat('es-PE',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
   let selected = 'open';
   let snapshot = null;
@@ -489,6 +513,14 @@
       ? row.acceptsRelatedCareers : fromRequirements.related;
     return {labels,related};
   }
+  function affinityFor(career, details) {
+    if (!career) return '';
+    if (details.labels.has(career)) return 'high';
+    const sharesGroup = details.related && careerGroups.some(group =>
+      group.includes(career) && group.some(key => details.labels.has(key))
+    );
+    return sharesGroup ? 'medium' : 'low';
+  }
   function populateCareers(rows) {
     const all = new Map();
     const available = new Set();
@@ -552,7 +584,7 @@
     time.dateTime = value;
     return time;
   }
-  function factsFor(row) {
+  function factsFor(row, affinity) {
     const facts = make('dl','agro-job-facts');
     for (const [label,value] of [
       ['Tipo de práctica',typeNames[row.practiceType]],
@@ -578,7 +610,11 @@
         }
         value.append(careers);
       }
-      if (related) value.append(make('p','agro-related-careers','Carreras afines por confirmar'));
+      if (affinity === 'medium') {
+        value.append(make('p','agro-related-careers','Área relacionada. Confirma con Agrobanco si acepta tu carrera como afín.'));
+      } else if (related) {
+        value.append(make('p','agro-related-careers','Carreras afines por confirmar'));
+      }
       item.append(make('dt','','Carreras'),value);
       facts.append(item);
     }
@@ -641,9 +677,9 @@
     button.type = 'button';
     const paint = () => {
       const pinned = favorites.has(id);
-      button.textContent = pinned ? '★ Guardada' : '☆ Guardar';
+      button.textContent = pinned ? '★ Favorito' : '☆ Favorito';
       button.setAttribute('aria-pressed',String(pinned));
-      button.setAttribute('aria-label',(pinned ? 'Quitar de favoritos: ' : 'Guardar en favoritos: ') + row.title);
+      button.setAttribute('aria-label',(pinned ? 'Quitar de favoritos: ' : 'Marcar como favorito: ') + row.title);
     };
     button.addEventListener('click',() => {
       if (favorites.has(id)) favorites.delete(id);
@@ -657,16 +693,15 @@
     paint();
     return button;
   }
-  function card(row, index, recent) {
-    const matched = Boolean(careerSelect.value) && careerDetails.get(row).labels.has(careerSelect.value);
-    const featured = index === 0 && matched && row.status === 'open';
+  function card(row, index, recent, affinity) {
+    const featured = index === 0 && affinity === 'high' && row.status === 'open';
     const item = make('article',featured ? 'agro-card agro-priority' : 'agro-card');
-    if (matched) item.dataset.fit = 'high';
     const top = make('div','agro-card-meta');
     const badges = make('div','agro-card-tags');
-    if (matched) {
-      const match = make('span','agro-fit','Tu carrera figura en el aviso');
-      match.dataset.tone = 'high';
+    if (affinity) {
+      item.dataset.fit = affinity;
+      const match = make('span','agro-fit','Afinidad ' + affinityLevels[affinity].label.toLowerCase());
+      match.dataset.tone = affinity;
       badges.append(match);
     }
     if (recent) {
@@ -689,7 +724,7 @@
     const main = make('div','agro-card-main');
     main.append(make('h3','',row.title));
     if (row.summary) main.append(make('p','agro-card-summary',row.summary));
-    const facts = factsFor(row);
+    const facts = factsFor(row,affinity);
     if (facts.children.length) main.append(facts);
     const dates = datesFor(row);
     if (dates.children.length) main.append(dates);
@@ -780,19 +815,27 @@
       const description = normalize([row.title,row.summary,row.requirements,row.education,row.location,row.workMode,...labels.values()].join(' '));
       const chosenStatus = selected === 'saved' ? favorites.has(vacancyId(row)) : row.status === selected;
       const chosenType = !practiceSelect.value || row.practiceType === practiceSelect.value || row.practiceType === 'both';
-      return chosenStatus && chosenType && (!careerSelect.value || labels.has(careerSelect.value))
-        && tokens.every(token => description.includes(token));
-    }).sort((a,b) => {
-      if (!a.published || !b.published) return Number(Boolean(b.published)) - Number(Boolean(a.published));
-      return orderSelect.value === 'oldest' ? a.published.localeCompare(b.published) : b.published.localeCompare(a.published);
-    });
+      return chosenStatus && chosenType && tokens.every(token => description.includes(token));
+    }).map(row => ({row,affinity:affinityFor(careerSelect.value,careerDetails.get(row))}))
+      .filter(item => !affinitySelect.value || item.affinity === affinitySelect.value)
+      .sort((a,b) => {
+        if (orderSelect.value === 'affinity' && a.affinity !== b.affinity) {
+          return affinityLevels[b.affinity].rank - affinityLevels[a.affinity].rank;
+        }
+        const left = a.row.published;
+        const right = b.row.published;
+        if (!left || !right) return Number(Boolean(right)) - Number(Boolean(left));
+        return orderSelect.value === 'oldest' ? left.localeCompare(right) : right.localeCompare(left);
+      });
     const statusLabel = selected === 'open' ? 'disponible' : 'cerrado';
     info.textContent = selected === 'saved'
       ? (rows.length === 1 ? '1 favorita' : rows.length + ' favoritas')
       : (rows.length === 1 ? '1 aviso ' + statusLabel : rows.length + ' avisos ' + statusLabel + 's');
     const changes = currentChanges();
-    const emptyMessage = selected === 'saved' && !favorites.size ? 'Todavía no has guardado vacantes.' : 'No hay avisos con estos filtros.';
-    list.replaceChildren(...(rows.length ? rows.map((row,index)=>card(row,index,changes.get(vacancyId(row)))) : [make('p','agro-empty',emptyMessage)]));
+    const emptyMessage = selected === 'saved' && !favorites.size ? 'Todavía no tienes vacantes favoritas.' : 'No hay avisos con estos filtros.';
+    list.replaceChildren(...(rows.length
+      ? rows.map(({row,affinity},index) => card(row,index,changes.get(vacancyId(row)),affinity))
+      : [make('p','agro-empty',emptyMessage)]));
   }
   for (const button of switches) {
     button.addEventListener('click', () => {
@@ -802,7 +845,16 @@
     });
   }
   search.addEventListener('input',refreshView);
-  for (const field of [careerSelect,practiceSelect,orderSelect]) field.addEventListener('change',refreshView);
+  careerSelect.addEventListener('change', () => {
+    const hasCareer = Boolean(careerSelect.value);
+    affinityField.hidden = !hasCareer;
+    affinitySelect.value = '';
+    affinityOrder.hidden = !hasCareer;
+    affinityOrder.disabled = !hasCareer;
+    orderSelect.value = hasCareer ? 'affinity' : 'recent';
+    refreshView();
+  });
+  for (const field of [affinitySelect,practiceSelect,orderSelect]) field.addEventListener('change',refreshView);
   moreHistory.addEventListener('click', () => {
     historyLimit += historyStep;
     if (snapshot) refreshHistory();
