@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Vacantes de prácticas de Agrobanco publicadas en Bumeran Perú.">
+<meta name="description" content="Encuentra las prácticas de Agrobanco publicadas en Bumeran Perú según tu carrera.">
 <title>Prácticas en Agrobanco · Explorador de vacantes</title>
 <style>
   body { margin:0; background:#f5f7ef; }
@@ -16,7 +16,7 @@
     <div class="agro-hero-content">
       <p class="agro-eyebrow">Seguimiento laboral <span></span> Bumeran Perú</p>
       <h1 id="agro-title">Prácticas en<br><em>Agrobanco.</em></h1>
-      <p class="agro-subtitle">Compara convocatorias, requisitos y afinidad con Ingeniería de Sistemas.</p>
+      <p class="agro-subtitle">Encuentra prácticas de Agrobanco según tu carrera y consulta los requisitos de cada aviso.</p>
       <div class="agro-hero-actions">
         <a class="agro-cta cursor-interaction" href="#agro-explorer">Explorar vacantes <span aria-hidden="true">↓</span></a>
         <a class="agro-history-jump cursor-interaction" href="#agro-history">Ver historial <span aria-hidden="true">↓</span></a>
@@ -27,7 +27,7 @@
   <section class="agro-content" aria-label="Registro de vacantes">
     <div class="agro-overview">
       <div><strong data-agro-stat="open">—</strong><span>Avisos disponibles</span></div>
-      <div><strong data-agro-stat="high">—</strong><span>Con alta afinidad</span></div>
+      <div><strong data-agro-stat="careers">—</strong><span>Carreras mencionadas</span></div>
       <div class="agro-overview-date"><strong data-agro-stat="date">—</strong><span>Última revisión en Lima</span></div>
     </div>
     <div class="agro-explorer" id="agro-explorer">
@@ -43,9 +43,9 @@
         </div>
         <div class="agro-filter-fields">
           <label class="agro-field"><span>Buscar</span><input class="cursor-interaction" type="search" placeholder="Cargo o requisito" autocomplete="off"></label>
+          <label class="agro-field"><span>Carrera</span><select class="cursor-interaction" data-agro-career><option value="">Todas las carreras</option></select></label>
           <label class="agro-field"><span>Tipo de práctica</span><select class="cursor-interaction" data-agro-type><option value="">Todos los tipos</option><option value="pre">Preprofesional</option><option value="pro">Profesional</option></select></label>
-          <label class="agro-field"><span>Afinidad</span><select class="cursor-interaction" data-agro-fit><option value="">Todas</option><option value="Alta">Alta</option><option value="Parcial">Media</option><option value="Baja">Baja</option></select></label>
-          <label class="agro-field"><span>Ordenar por</span><select class="cursor-interaction" data-agro-sort><option value="fit">Mayor afinidad</option><option value="recent">Más recientes</option></select></label>
+          <label class="agro-field"><span>Ordenar por</span><select class="cursor-interaction" data-agro-sort><option value="recent">Más recientes</option><option value="oldest">Más antiguas</option></select></label>
         </div>
       </div>
       <p class="agro-results" role="status">Cargando avisos…</p>
@@ -288,7 +288,7 @@
   #agro-careers .agro-event-date { min-height:3.75rem; }
   #agro-careers .agro-event-month { font-size:.68rem; letter-spacing:.01em; }
 }
-#agro-careers .agro-filter-fields { display:grid; grid-template-columns:minmax(140px,1.45fr) minmax(115px,1fr) minmax(86px,.65fr) minmax(110px,.92fr); gap:.65rem; align-items:end; }
+#agro-careers .agro-filter-fields { display:grid; grid-template-columns:minmax(140px,1.25fr) minmax(160px,1.15fr) minmax(115px,.85fr) minmax(110px,.8fr); gap:.65rem; align-items:end; }
 #agro-careers .agro-card-tags { display:flex; flex-wrap:wrap; align-items:center; gap:.34rem; min-width:0; }
 #agro-careers .agro-job-facts { margin:.64rem 0 0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.45rem .7rem; }
 #agro-careers .agro-job-facts dt { font-size:.73rem; color:var(--agro-secondary); }
@@ -299,7 +299,7 @@
 #agro-careers .agro-card-actions { display:flex; align-items:center; flex-wrap:wrap; gap:.1rem .65rem; }
 #agro-careers .agro-favorite { background:var(--agro-card); color:var(--agro-ink); border:1px solid var(--agro-line); border-radius:9px; min-height:42px; font:650 .83rem "DM Sans",system-ui,sans-serif; padding:.38rem .65rem; }
 #agro-careers .agro-favorite[aria-pressed="true"] { background:var(--agro-tag); }
-@media(max-width:620px) { #agro-careers .agro-filter-fields { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:680px) { #agro-careers .agro-filter-fields { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:370px) { #agro-careers .agro-job-facts { grid-template-columns:1fr; } }
 
 /* Vacancy card content */
@@ -359,11 +359,21 @@
 #agro-careers .agro-requirement-label {
   display:block; color:var(--agro-accent); font-size:.79rem; line-height:1.3; font-weight:700; margin-bottom:.11rem;
 }
-#agro-careers .agro-card .agro-card-affinity {
-  margin:0; padding-top:.47rem; border-top:1px solid var(--agro-line);
-  color:var(--agro-ink); font-size:.82rem; line-height:1.46;
+
+#agro-careers .agro-job-careers { grid-column:1/-1; }
+#agro-careers .agro-career-list {
+  display:flex; flex-wrap:wrap; gap:.32rem; list-style:none; margin:.24rem 0 0; padding:0;
 }
-#agro-careers .agro-card-affinity:first-child { border:0; padding:0; }
+#agro-careers .agro-career-list li {
+  border:1px solid var(--agro-line); border-radius:999px;
+  padding:.16rem .48rem; background:var(--agro-card); overflow-wrap:anywhere;
+}
+#agro-careers .agro-career-list li[data-matched] {
+  border-color:var(--agro-accent); background:var(--agro-tag);
+}
+#agro-careers .agro-related-careers {
+  margin-top:.35rem; color:var(--agro-secondary); font-size:.76rem; font-weight:500;
+}
 #agro-careers .agro-card-actions { gap:.32rem .50rem; }
 #agro-careers .agro-card .agro-job-link {
   min-height:42px; padding:.35rem .60rem; border-radius:9px; border:1px solid transparent; text-decoration:none;
@@ -405,12 +415,13 @@
   const historyStep = 6;
   let historyLimit = historyStep;
   const search = root.querySelector('input[type=search]');
-  const fitSelect = root.querySelector('[data-agro-fit]');
+  const careerSelect = root.querySelector('[data-agro-career]');
   const practiceSelect = root.querySelector('[data-agro-type]');
   const orderSelect = root.querySelector('[data-agro-sort]');
   const typeNames = {pre:'Preprofesional',pro:'Profesional',both:'Preprofesional o profesional'};
   const switches = [...root.querySelectorAll('[data-agro-status]')];
-  const weight = {Alta: 3, Parcial: 2, Baja: 1};
+  const careerOrder = new Intl.Collator('es-PE');
+  const careerDetails = new Map();
   const dateFormat = new Intl.DateTimeFormat('es-PE',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
   let selected = 'open';
   let snapshot = null;
@@ -438,6 +449,64 @@
     if (className) element.className = className;
     if (content) element.textContent = content;
     return element;
+  }
+  const careerAliases = new Map([
+    ['sistemas','Ingeniería de Sistemas'],
+    ['ingenieria en sistemas','Ingeniería de Sistemas'],
+    ['ingenieria de sistemas','Ingeniería de Sistemas'],
+    ['informatica','Ingeniería Informática'],
+    ['ingenieria informatica','Ingeniería Informática'],
+    ['software','Ingeniería de Software'],
+    ['ingenieria de software','Ingeniería de Software']
+  ]);
+  function cleanCareer(value) {
+    const label = value.trim().replace(/^Ing\.\s+/i,'Ingeniería ').replace(/\s+/g,' ');
+    return careerAliases.get(normalize(label)) || label;
+  }
+  function trainingFromRequirements(requirements) {
+    const lines = requirements.split(/\n+/).map(line => line.trim()).filter(Boolean);
+    const formation = lines.find(line => /^(?:formaci[oó]n|carreras?)\s*[·:]/i.test(line));
+    const text = (formation || lines[0] || '').replace(/^(?:formaci[oó]n|carreras?)\s*[·:]\s*/i,'')
+      .replace(/\bIng\.\s+/gi,'Ingeniería ');
+    const degrees = text.match(/^(?:(?:estudiantes?\s+de\s+)?(?:los\s+)?[úu]ltimos ciclos|egresad[oa]s?(?:\s+o\s+bachiller(?:es)?)?|bachiller(?:es)?)\s+de\s+(?:las?\s+carreras?\s+de\s+)?([^.;!?\n]+)/i)?.[1] || '';
+    const related = /(?:,\s*|\s+o\s+)(?:carreras?\s+)?(?:af[ií]n(?:es)?|similar(?:es)?)$/i;
+    return {
+      names: degrees.replace(related,'').split(',').map(name => name.trim()),
+      related: related.test(degrees)
+    };
+  }
+  function readCareers(row) {
+    const fromRequirements = trainingFromRequirements(row.requirements);
+    const names = Array.isArray(row.careers)
+      ? row.careers.filter(name => typeof name === 'string')
+      : fromRequirements.names;
+    const labels = new Map();
+    for (const name of names) {
+      const label = cleanCareer(name);
+      if (label) labels.set(normalize(label),label);
+    }
+    const related = typeof row.acceptsRelatedCareers === 'boolean'
+      ? row.acceptsRelatedCareers : fromRequirements.related;
+    return {labels,related};
+  }
+  function populateCareers(rows) {
+    const all = new Map();
+    const available = new Set();
+    for (const row of rows) {
+      const details = readCareers(row);
+      careerDetails.set(row,details);
+      for (const [key,label] of details.labels) {
+        if (!all.has(key)) all.set(key,label);
+        if (row.status === 'open') available.add(key);
+      }
+    }
+    const options = [...all].sort((a,b) => careerOrder.compare(a[1],b[1])).map(([key,label]) => {
+      const option = make('option','',label);
+      option.value = key;
+      return option;
+    });
+    careerSelect.append(...options);
+    root.querySelector('[data-agro-stat=careers]').textContent = available.size;
   }
   function sourceLink(link) {
     try {
@@ -496,6 +565,23 @@
       item.append(make('dt','',label),make('dd','',value));
       facts.append(item);
     }
+    const {labels,related} = careerDetails.get(row);
+    if (labels.size || related) {
+      const item = make('div','agro-job-careers');
+      const value = make('dd','');
+      if (labels.size) {
+        const careers = make('ul','agro-career-list');
+        for (const [key,label] of labels) {
+          const career = make('li','',label);
+          if (key === careerSelect.value) career.setAttribute('data-matched','');
+          careers.append(career);
+        }
+        value.append(careers);
+      }
+      if (related) value.append(make('p','agro-related-careers','Carreras afines por confirmar'));
+      item.append(make('dt','','Carreras'),value);
+      facts.append(item);
+    }
     return facts;
   }
   function datesFor(row) {
@@ -540,17 +626,11 @@
   function requirementsFor(row) {
     const details = make('details','agro-detail agro-requirement-details');
     const trigger = make('summary','cursor-interaction');
-    trigger.append(make('span','agro-when-closed',row.requirements ? 'Ver requisitos' : 'Ver afinidad'),
-      make('span','agro-when-open',row.requirements ? 'Ocultar requisitos' : 'Ocultar afinidad'));
+    trigger.append(make('span','agro-when-closed','Ver requisitos'),
+      make('span','agro-when-open','Ocultar requisitos'));
     const content = make('div','agro-requirements');
     const list = requirementList(row.requirements);
     if (list.children.length) content.append(list);
-    if (row.reason) {
-      const affinity = make('p','agro-card-affinity');
-      affinity.append(make('strong','agro-requirement-label','Afinidad con Sistemas'),
-        make('span','agro-requirement-text',row.reason));
-      content.append(affinity);
-    }
     details.append(trigger,content);
     return details;
   }
@@ -578,15 +658,17 @@
     return button;
   }
   function card(row, index, recent) {
-    const item = make('article', index === 0 && row.fit === 'Alta' && row.status === 'open' ? 'agro-card agro-priority' : 'agro-card');
-    const fitTone = {Alta:'high',Parcial:'medium',Baja:'low'}[row.fit] || 'unset';
-    const fitLabel = {Alta:'alta',Parcial:'media',Baja:'baja'}[row.fit];
-    item.dataset.fit = fitTone;
+    const matched = Boolean(careerSelect.value) && careerDetails.get(row).labels.has(careerSelect.value);
+    const featured = index === 0 && matched && row.status === 'open';
+    const item = make('article',featured ? 'agro-card agro-priority' : 'agro-card');
+    if (matched) item.dataset.fit = 'high';
     const top = make('div','agro-card-meta');
-    const fitPill = make('span','agro-fit',fitLabel ? 'Afinidad ' + fitLabel : 'Afinidad por revisar');
-    fitPill.dataset.tone = fitTone;
     const badges = make('div','agro-card-tags');
-    badges.append(fitPill);
+    if (matched) {
+      const match = make('span','agro-fit','Tu carrera figura en el aviso');
+      match.dataset.tone = 'high';
+      badges.append(match);
+    }
     if (recent) {
       const change = make('span','agro-fit',recent.label);
       change.dataset.tone = 'high';
@@ -617,7 +699,7 @@
       main.append(detail);
     }
     const footer = make('div','agro-card-footer');
-    if (row.requirements || row.reason) footer.append(requirementsFor(row));
+    if (row.requirements) footer.append(requirementsFor(row));
     const actions = make('div','agro-card-actions');
     const href = sourceLink(row.url);
     if (href) {
@@ -691,18 +773,18 @@
     if (!snapshot) return;
     const available = snapshot.rows.filter(row => row.status === 'open');
     root.querySelector('[data-agro-stat=open]').textContent = available.length;
-    root.querySelector('[data-agro-stat=high]').textContent = available.filter(row => row.fit === 'Alta').length;
     root.querySelector('[data-agro-stat=date]').textContent = readableDate(snapshot.reviewed) || 'Sin confirmar';
     const tokens = normalize(search.value).split(/\s+/).filter(Boolean);
     const rows = snapshot.rows.filter(row => {
-      const description = normalize([row.title,row.summary,row.requirements,row.reason,row.education,row.location,row.workMode].join(' '));
+      const {labels} = careerDetails.get(row);
+      const description = normalize([row.title,row.summary,row.requirements,row.education,row.location,row.workMode,...labels.values()].join(' '));
       const chosenStatus = selected === 'saved' ? favorites.has(vacancyId(row)) : row.status === selected;
       const chosenType = !practiceSelect.value || row.practiceType === practiceSelect.value || row.practiceType === 'both';
-      return chosenStatus && chosenType && (!fitSelect.value || row.fit === fitSelect.value)
+      return chosenStatus && chosenType && (!careerSelect.value || labels.has(careerSelect.value))
         && tokens.every(token => description.includes(token));
     }).sort((a,b) => {
-      const dateDifference = String(b.published || '').localeCompare(String(a.published || ''));
-      return orderSelect.value === 'recent' ? dateDifference : (weight[b.fit] || 0) - (weight[a.fit] || 0) || dateDifference;
+      if (!a.published || !b.published) return Number(Boolean(b.published)) - Number(Boolean(a.published));
+      return orderSelect.value === 'oldest' ? a.published.localeCompare(b.published) : b.published.localeCompare(a.published);
     });
     const statusLabel = selected === 'open' ? 'disponible' : 'cerrado';
     info.textContent = selected === 'saved'
@@ -720,7 +802,7 @@
     });
   }
   search.addEventListener('input',refreshView);
-  for (const field of [fitSelect,practiceSelect,orderSelect]) field.addEventListener('change',refreshView);
+  for (const field of [careerSelect,practiceSelect,orderSelect]) field.addEventListener('change',refreshView);
   moreHistory.addEventListener('click', () => {
     historyLimit += historyStep;
     if (snapshot) refreshHistory();
@@ -738,6 +820,7 @@
         throw new Error('Formato de registro no compatible');
       }
       snapshot = data;
+      populateCareers(snapshot.rows);
       refreshView();
       refreshHistory();
     })
