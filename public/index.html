@@ -372,9 +372,12 @@
   #agro-careers .agro-cta:hover { background-color: #effbce; }
   #agro-careers .agro-history-jump:hover { background-color: #315442; }
 
-  #agro-careers .agro-switch button:hover:not(:disabled),
-  #agro-careers .agro-favorite[aria-pressed="true"]:hover:not(:disabled) {
+  #agro-careers .agro-switch button:hover:not(:disabled) {
     background-color: var(--agro-tab-hover);
+  }
+  #agro-careers .agro-favorite[aria-pressed="true"]:hover:not(:disabled) {
+    background-color: var(--agro-card);
+    border-color: var(--agro-accent);
   }
   #agro-careers .agro-switch button[aria-pressed="true"]:hover:not(:disabled) {
     background-color: color-mix(in srgb, var(--agro-accent) 88%, var(--agro-bg));
