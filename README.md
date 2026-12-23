@@ -10,10 +10,23 @@
 
 <p align="center"><code>Next.js</code> · <code>React</code> · <code>TypeScript</code> · <code>CSS</code></p>
 
-## Qué puedes consultar
+## Explora las vacantes
 
-- Vacantes profesionales y preprofesionales, con requisitos y enlace al aviso original.
-- Afinidad por carrera, filtros de búsqueda y favoritos en el navegador.
-- Historial de publicaciones, cambios, cierres y reaperturas.
+- **Afinidad por carrera.** Elige tu carrera para ordenar las vacantes por afinidad alta, media o baja. Las de afinidad media requieren confirmar si Agrobanco acepta tu carrera como afín.
+- **Búsqueda y favoritos.** Busca por cargo o requisito, filtra por tipo de práctica y guarda avisos en tu navegador.
+- **Historial.** Consulta publicaciones, cambios verificados en los avisos, cierres y reaperturas.
 
-**Revisión diaria a la 1:00 p. m., hora de Lima.** La portada muestra la fecha de la última revisión completa.
+## Revisión diaria
+
+A la **1:00 p. m., hora de Lima**, una tarea de ChatGPT revisa Bumeran y guarda los cambios confirmados en el registro de Pages. La tarea sincroniza `public/datos.json` en `main` y Vercel publica los datos al terminar el despliegue.
+
+El selector incorpora las carreras que se mencionan expresamente en los avisos. La fecha en la portada corresponde a la última revisión completa. [Consultar los datos publicados](https://practicas-agrobanco.vercel.app/datos.json)
+
+## Código del explorador
+
+| Ruta | Qué contiene |
+| --- | --- |
+| [`app/`](app/) | Página de Next.js, metadatos y estilos. |
+| [`components/`](components/) | Filtros, fichas e historial en React. |
+| [`lib/`](lib/) | Tipos de datos, lectura del registro y reglas de afinidad. |
+| [`public/datos.json`](public/datos.json) | Vacantes abiertas y cerradas, fecha de revisión e historial. |
