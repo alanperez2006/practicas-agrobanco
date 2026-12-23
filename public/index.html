@@ -90,6 +90,8 @@
 }
 #agro-careers *, #agro-careers *::before, #agro-careers *::after { box-sizing: border-box; }
 #agro-careers [hidden] { display: none !important; }
+#agro-careers :is(button, a[href], select, summary):not(:disabled) { cursor: pointer; }
+#agro-careers input[type="search"] { cursor: text; }
 #agro-careers :focus-visible { outline: 2px solid var(--agro-accent); outline-offset: 3px; }
 #agro-careers p, #agro-careers h1, #agro-careers h2, #agro-careers h3 { margin: 0; }
 #agro-careers .agro-hero { position: relative; isolation: isolate; overflow: hidden; background: #11271e; color: #f7f8ec; }
