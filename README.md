@@ -20,27 +20,30 @@ Las carreras mencionadas explícitamente en avisos nuevos se incorporan al selec
 
 | Archivo | Contenido |
 | --- | --- |
-| [`public/index.html`](public/index.html) | Interfaz, estilos y JavaScript del explorador. |
+| [`app/`](app/) | Página de Next.js, metadatos y estilos. |
+| [`components/`](components/) | Explorador, fichas de vacantes e historial en React. |
+| [`lib/`](lib/) | Tipos de datos, lectura del registro y reglas de afinidad. |
 | [`public/datos.json`](public/datos.json) | Vacantes vigentes y cerradas, fecha de revisión e historial. [Ver JSON publicado](https://practicas-agrobanco.vercel.app/datos.json). |
 
 <details>
 <summary><strong>Ejecutar en local</strong></summary>
 
-Si tienes Python 3, ejecuta desde la raíz del repositorio:
+Con Node.js 20.9 o superior, ejecuta desde la raíz del repositorio:
 
 ```sh
-python -m http.server 8000 --directory public
+npm ci
+npm run dev
 ```
 
-Abre [localhost:8000](http://localhost:8000). El servidor local permite que el explorador cargue el archivo de datos.
+Abre [localhost:3000](http://localhost:3000). Para comprobar los tipos, ejecuta `npm run typecheck`. `npm run build` genera el sitio estático en `out/`.
 
 </details>
 
 <details>
 <summary><strong>Desplegar y verificar en Vercel</strong></summary>
 
-1. Importa el repositorio de GitHub en Vercel. Selecciona **Other** como preset y deja el directorio raíz en la raíz del repositorio.
-2. Configura `main` como rama de producción. Vercel sirve los archivos de `public`.
+1. Importa el repositorio de GitHub en Vercel. Deja el directorio raíz en la raíz del repositorio.
+2. La configuración del repositorio ejecuta `npm run build` y publica `out/`, incluida la copia de `public/datos.json`.
 3. Comprueba que la portada muestre las vacantes y que `/datos.json` esté disponible.
 4. Para verificar la publicación diaria, comprueba el commit de `public/datos.json` en `main`, el estado del despliegue y el campo `reviewed` de la copia publicada.
 
