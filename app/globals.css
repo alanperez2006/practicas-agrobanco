@@ -1,0 +1,348 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap");
+
+body { margin:0; background:#f5f7ef; }
+
+#agro-careers {
+  color-scheme: light dark;
+  --agro-ink: light-dark(#17271d,#edf3e9);
+  --agro-secondary: light-dark(#4d6156,#b7c7bc);
+  --agro-accent: light-dark(#285742,#c0dfa4);
+  --agro-bg: light-dark(#f5f7ef,#17251e);
+  --agro-card: light-dark(#fffef8,#203028);
+  --agro-line: light-dark(#d9e4d8,#3c5145);
+  --agro-tag: light-dark(#e5efdb,#324834);
+  --agro-action-hover: light-dark(#e5f0e3,#344b39);
+  --agro-tab-hover: color-mix(in srgb, var(--agro-tag) 86%, var(--agro-accent));
+  --agro-hi-bg: light-dark(#b9d9b4,#3b5c42);
+  --agro-mid-bg: light-dark(#dcecd6,#2e4635);
+  --agro-photo: url("/terrazas-agrobanco.webp");
+  --agro-radius: 22px;
+  --agro-page-gutter: clamp(1rem,5vw,6rem);
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  font: 400 1rem/1.5 "DM Sans", system-ui, sans-serif;
+  background: var(--agro-bg);
+  color: var(--agro-ink);
+}
+#agro-careers *, #agro-careers *::before, #agro-careers *::after { box-sizing: border-box; }
+#agro-careers [hidden] { display: none !important; }
+#agro-careers :is(button, a[href], select, summary):not(:disabled) {
+  cursor: pointer;
+  transition: background-color .16s ease, border-color .16s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  #agro-careers :is(button, a[href], select, summary):not(:disabled) { transition: none; }
+}
+#agro-careers input[type="search"] { cursor: text; }
+#agro-careers :focus-visible { outline: 2px solid var(--agro-accent); outline-offset: 3px; }
+#agro-careers p, #agro-careers h1, #agro-careers h2, #agro-careers h3 { margin: 0; }
+#agro-careers .agro-hero { position: relative; isolation: isolate; overflow: hidden; background: #11271e; color: #f7f8ec; }
+#agro-careers .agro-art {
+  position: absolute; inset: 0; z-index: -1;
+  background:
+    linear-gradient(93deg,#11271e 1%,rgba(17,39,30,.98) 21%,rgba(17,39,30,.74) 47%,rgba(17,39,30,.19) 80%,rgba(17,39,30,.2)),
+    var(--agro-photo) center 53% / cover no-repeat,
+    radial-gradient(ellipse at 90% 15%,#d9ae53,transparent 52%),
+    repeating-radial-gradient(ellipse at 118% 82%,#64814e 0 9px,#3d653e 11px 24px,#294932 28px 39px);
+}
+#agro-careers .agro-hero-content {
+  max-width: calc(30rem + 2 * var(--agro-page-gutter));
+  padding-inline: var(--agro-page-gutter);
+}
+#agro-careers .agro-eyebrow { display:flex; align-items:center; gap:.65rem; flex-wrap:wrap; font-size:.75rem; font-weight:700; text-transform:uppercase; letter-spacing:.11em; color:#d3e8a7; }
+#agro-careers .agro-eyebrow span { width:.3rem;height:.3rem;background:currentColor;border-radius:50%; }
+#agro-careers h1, #agro-careers h2 { font-family:"Instrument Serif", Georgia, serif; font-weight:400; }
+#agro-careers h1 { font-size:clamp(54px,9.3vw,105px); line-height:.86; letter-spacing:-.025em; margin:clamp(21px,3.3vw,35px) 0 .32em; color:#fffdf1; }
+#agro-careers h1 em { color:#d9eead; font-weight:400; }
+#agro-careers .agro-subtitle { max-width:25rem; color:#edf3e8; font-size:clamp(.94rem,2.1vw,1.12rem); }
+#agro-careers .agro-cta { display:inline-flex; align-items:center; gap:1.25rem; margin-top:1.65rem; border-radius:999px; min-height:44px; padding:.68rem 1.03rem; background:#dbefac; color:#14251b; font-weight:700; text-decoration:none; font-size:.89rem; }
+#agro-careers .agro-cta:focus-visible { outline-color:#effbce; }
+#agro-careers .agro-content {
+  padding-inline: var(--agro-page-gutter);
+  padding-bottom: clamp(20px,4vw,42px);
+}
+#agro-careers .agro-overview { display:grid; grid-template-columns:1fr 1fr 1.38fr; padding:1.05rem 0; border-bottom:1px solid var(--agro-line); gap:.6rem; }
+#agro-careers .agro-overview > div { padding:.25rem .55rem; display:grid; gap:.09rem; justify-items:start; min-width:0; }
+#agro-careers .agro-overview > div + div { border-left:1px solid var(--agro-line); padding-left:clamp(.65rem,2vw,1.45rem); }
+#agro-careers .agro-overview strong { color:var(--agro-accent); font-size:1.55rem; font-variant-numeric:tabular-nums; line-height:1.18; }
+#agro-careers .agro-overview .agro-overview-date strong { font-size:1.08rem; line-height:1.65; }
+#agro-careers .agro-overview span, #agro-careers .agro-results { color:var(--agro-secondary); font-size:.82rem; }
+#agro-careers .agro-explorer { padding-top:1.55rem; }
+#agro-careers .agro-header { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:.35rem 1rem; }
+#agro-careers h2 { font-size:clamp(2.15rem,5vw,3rem); line-height:1.02; letter-spacing:-.015em; color:var(--agro-ink); }
+#agro-careers .agro-source { color:var(--agro-accent); text-decoration-thickness:1px; text-underline-offset:.23em; font-weight:600; font-size:.86rem; }
+#agro-careers .agro-controls { display:grid; gap:.7rem; margin:1rem 0 .55rem; }
+#agro-careers .agro-switch { display:flex; width:max-content; max-width:100%; padding:3px; border-radius:999px; gap:3px; background:var(--agro-tag); }
+#agro-careers .agro-switch button { font:600 .85rem/1.2 "DM Sans",system-ui,sans-serif; appearance:none; background:transparent; color:var(--agro-ink); border:0; border-radius:999px; padding:.56rem .72rem; min-height:38px; }
+#agro-careers .agro-switch button[aria-pressed="true"] { color:light-dark(#fffef5,#14251b); background:var(--agro-accent); }
+#agro-careers .agro-field { min-width:0; display:grid; gap:.22rem; }
+#agro-careers .agro-field span { font-size:.74rem; font-weight:700; color:var(--agro-secondary); }
+#agro-careers .agro-field input, #agro-careers .agro-field select { width:100%; min-width:0; min-height:44px; color:var(--agro-ink); font:500 max(.9rem,16px)/1.2 "DM Sans",system-ui,sans-serif; padding:.55rem .63rem; border:1px solid var(--agro-line); border-radius:10px; background-color:var(--agro-card); }
+#agro-careers .agro-field input::placeholder { color:var(--agro-secondary); opacity:1; }
+#agro-careers .agro-results { margin:.62rem 0 .4rem; }
+#agro-careers .agro-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.64rem; }
+#agro-careers .agro-card { min-width:0; display:grid; grid-template-rows:auto 1fr auto; gap:.64rem; background:var(--agro-card); border:1px solid var(--agro-line); border-radius:var(--agro-radius); padding:clamp(.86rem,2.5vw,1.36rem); overflow-wrap:anywhere; }
+#agro-careers .agro-card {
+  --agro-secondary: light-dark(#354e41,#d2e2d7);
+  --agro-accent: light-dark(#285742,#d6ead9);
+  --agro-line: light-dark(#c8d7cb,#657f6d);
+  --agro-hi-bg: color-mix(in srgb, var(--agro-tag) 84%, var(--agro-accent));
+  --agro-mid-bg: color-mix(in srgb, var(--agro-tag) 52%, var(--agro-ledger-bg));
+}
+#agro-careers .agro-card[data-fit="high"] { background:var(--agro-hi-bg); }
+#agro-careers .agro-card[data-fit="medium"] { background:var(--agro-mid-bg); }
+
+#agro-careers .agro-card-meta { display:flex; flex-wrap:wrap; gap:.4rem .7rem; justify-content:space-between; align-items:baseline; }
+#agro-careers .agro-fit { display:inline-block; border-radius:999px; padding:.25rem .55rem; color:var(--agro-accent); background:var(--agro-tag); font-size:.72rem; font-weight:700; }
+#agro-careers .agro-card .agro-card-meta time { color:var(--agro-secondary); font-size:.83rem; font-weight:600; font-variant-numeric:tabular-nums; }
+#agro-careers .agro-card h3 { font-size:clamp(1rem,2.3vw,1.21rem); line-height:1.24; font-weight:700; color:var(--agro-ink); }
+#agro-careers .agro-card-footer { border-top:1px solid var(--agro-line); padding-top:.3rem; }
+#agro-careers .agro-detail summary { color:var(--agro-ink); font-size:.85rem; font-weight:650; padding:.55rem 0 .4rem; }
+#agro-careers .agro-requirements { padding:0 0 .4rem; font-size:.83rem; color:var(--agro-secondary); }
+#agro-careers .agro-card .agro-job-link { color:var(--agro-accent); display:inline-flex; align-items:center; gap:.42rem; min-height:40px; font-size:.88rem; font-weight:700; text-decoration:underline; text-underline-offset:.20em; }
+#agro-careers .agro-empty { grid-column:1/-1; padding:1rem 0; color:var(--agro-secondary); }
+@media(max-width:620px) {
+}
+@media(max-width:470px) {
+  #agro-careers .agro-art {
+    background:
+      linear-gradient(90deg,rgba(17,39,30,.98),rgba(17,39,30,.84) 47%,rgba(17,39,30,.56)),
+      var(--agro-photo) 59% 50% / cover no-repeat,
+      radial-gradient(ellipse at 90% 15%,#d9ae53,transparent 52%),
+      repeating-radial-gradient(ellipse at 118% 82%,#64814e 0 9px,#3d653e 11px 24px,#294932 28px 39px);
+  }
+  #agro-careers .agro-overview { grid-template-columns:1fr 1fr; }
+  #agro-careers .agro-overview > .agro-overview-date { grid-column:1/-1; border-left:0; padding-left:.55rem; }
+  #agro-careers .agro-cards { grid-template-columns:1fr; }
+}
+@media(pointer:coarse) {
+  #agro-careers .agro-switch button, #agro-careers .agro-detail summary, #agro-careers .agro-job-link { min-height:44px; }
+}
+
+#agro-careers .agro-hero { border-bottom:1px solid #485d37; }
+#agro-careers .agro-art::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(ellipse at 89% 18%,rgba(246,217,145,.18),transparent 45%),
+    linear-gradient(0deg,rgba(5,23,16,.5),transparent 39%);
+}
+#agro-careers .agro-hero-content { padding-top:clamp(34px,7vw,78px); padding-bottom:clamp(30px,5vw,54px); }
+#agro-careers h1 { font-size:clamp(55px,9.6vw,112px); }
+#agro-careers .agro-hero-actions { display:flex; align-items:center; gap:.56rem; flex-wrap:wrap; margin-top:1.55rem; }
+#agro-careers .agro-hero-actions .agro-cta { margin-top:0; }
+#agro-careers .agro-history-jump {
+  min-height:44px; display:inline-flex; gap:.65rem; align-items:center; border:1px solid rgba(234,247,214,.4);
+  border-radius:999px; padding:.58rem .92rem; font-weight:600; font-size:.86rem; text-decoration:none; color:#f6fae8;
+  background:rgba(13,39,28,.55);
+}
+#agro-careers .agro-history-jump:focus-visible { outline-color:#effbce; }
+
+
+#agro-careers .agro-overview { padding:1.25rem 0; }
+#agro-careers .agro-overview strong { font-size:1.72rem; }
+#agro-careers .agro-explorer { padding-top:1.7rem; scroll-margin-top:1rem; }
+#agro-careers .agro-cards { gap:.76rem; }
+#agro-careers .agro-priority {
+  grid-column:1/-1; grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); grid-template-rows:auto 1fr; align-items:start;
+  border-color:color-mix(in srgb,var(--agro-accent) 32%,var(--agro-line));
+}
+#agro-careers .agro-priority .agro-card-meta { grid-column:1/-1; }
+#agro-careers .agro-priority h3 { font-size:clamp(1.15rem,2.7vw,1.62rem); }
+#agro-careers .agro-priority .agro-card-footer { padding:.08rem 0 0 .8rem; border-top:0; border-left:1px solid var(--agro-line); }
+#agro-careers .agro-card h3 { text-wrap:pretty; }
+#agro-careers .agro-source { min-height:30px; display:inline-flex; align-items:center; gap:.34rem; padding-inline:.4rem; border-radius:7px; }
+
+#agro-careers {
+  --agro-tone-high-bg: light-dark(#e4efd9,#294733);
+  --agro-tone-high-ink: light-dark(#31542b,#ddf4bf);
+  --agro-tone-high-mark: light-dark(#59824c,#a5cb75);
+  --agro-tone-medium-bg: light-dark(#d1e8d0,#304e35);
+  --agro-tone-medium-ink: light-dark(#234929,#ddf4df);
+  --agro-tone-medium-mark: light-dark(#4a7947,#9ecba1);
+  --agro-tone-low-bg: light-dark(#eaf3e9,#283d32);
+  --agro-tone-low-ink: light-dark(#405d4b,#c6dbca);
+  --agro-tone-low-mark: light-dark(#789681,#a1bca7);
+  --agro-ledger-bg: light-dark(#e9efe2,#21342a);
+}
+#agro-careers .agro-fit, #agro-careers .agro-event-tag {
+  --agro-tone-fill:var(--agro-tag);
+  --agro-tone-text:var(--agro-accent);
+  --agro-tone-dot:var(--agro-accent);
+  display:inline-flex; align-items:center; gap:.33rem; max-width:100%;
+  border-radius:999px; padding:.27rem .57rem; color:var(--agro-tone-text);
+  background:var(--agro-tone-fill); font-size:.74rem; font-weight:700; line-height:1.3;
+}
+#agro-careers [data-tone="high"] { --agro-tone-fill:var(--agro-tone-high-bg); --agro-tone-text:var(--agro-tone-high-ink); --agro-tone-dot:var(--agro-tone-high-mark); }
+#agro-careers [data-tone="medium"] { --agro-tone-fill:var(--agro-tone-medium-bg); --agro-tone-text:var(--agro-tone-medium-ink); --agro-tone-dot:var(--agro-tone-medium-mark); }
+#agro-careers [data-tone="low"] { --agro-tone-fill:var(--agro-tone-low-bg); --agro-tone-text:var(--agro-tone-low-ink); --agro-tone-dot:var(--agro-tone-low-mark); }
+#agro-careers .agro-fit::before, #agro-careers .agro-event-tag::before {
+  content:""; flex:none; width:.38rem; height:.38rem; border-radius:50%; background:var(--agro-tone-dot);
+}
+#agro-careers .agro-history {
+  margin-top:clamp(1.55rem,4.5vw,2.65rem); padding:clamp(.95rem,3.5vw,2rem); scroll-margin-top:1rem;
+  background:var(--agro-ledger-bg);
+  background:linear-gradient(137deg,var(--agro-ledger-bg),color-mix(in srgb,var(--agro-bg) 71%,var(--agro-ledger-bg)));
+  border:1px solid var(--agro-line); border-radius:clamp(18px,3vw,28px);
+}
+#agro-careers .agro-history-header {
+  display:flex; justify-content:space-between; align-items:flex-start; gap:.75rem 1.05rem; flex-wrap:wrap;
+  margin-bottom:clamp(.75rem,2.5vw,1.3rem);
+}
+#agro-careers .agro-history-header h2 { font-size:clamp(2.12rem,4.9vw,3.2rem); }
+#agro-careers .agro-history-header p { margin-top:.34rem; color:var(--agro-secondary); font-size:.87rem; max-width:28rem; }
+#agro-careers .agro-history-summary { color:var(--agro-secondary); margin:.25rem 0 .6rem; font-size:.8rem; }
+#agro-careers .agro-sr-only {
+  position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden;
+  clip-path:inset(50%); white-space:nowrap; border:0;
+}
+#agro-careers .agro-timeline { margin:0; padding:0; list-style:none; display:grid; gap:.6rem; }
+#agro-careers .agro-event {
+  display:grid; grid-template-columns:5.25rem minmax(0,1fr); align-items:stretch; gap:clamp(.68rem,2vw,1.17rem);
+  padding:clamp(.58rem,1.9vw,1rem); border:1px solid var(--agro-line); border-radius:18px;
+  background:var(--agro-card); overflow-wrap:anywhere;
+}
+#agro-careers .agro-event-date {
+  display:grid; place-content:center; justify-items:center; gap:.14rem; padding:.45rem .3rem; min-height:4.3rem;
+  border-radius:12px; color:var(--agro-accent); background:var(--agro-ledger-bg); text-align:center; white-space:nowrap;
+}
+#agro-careers .agro-event-day { font:400 clamp(1.8rem,4vw,2.5rem)/.98 "Instrument Serif",Georgia,serif; }
+#agro-careers .agro-event-month { font-size:.69rem; font-weight:650; line-height:1.18; letter-spacing:.06em; text-transform:uppercase; }
+#agro-careers .agro-event-date-unknown { font-size:.7rem; white-space:normal; }
+#agro-careers .agro-event-content { min-width:0; align-self:center; padding:.05rem .1rem .15rem 0; }
+#agro-careers .agro-event-tag { margin:0; font-size:.73rem; }
+#agro-careers .agro-event-title { color:var(--agro-ink); margin-top:.35rem; font-weight:700; font-size:.94rem; line-height:1.26; }
+#agro-careers .agro-event-detail { color:var(--agro-secondary); margin-top:.38rem; font-size:.87rem; line-height:1.45; }
+#agro-careers .agro-more { margin:.64rem 0 0; font:600 .87rem "DM Sans",system-ui,sans-serif; min-height:44px; padding:.4rem .76rem; border-radius:999px; color:var(--agro-accent); background:var(--agro-card); border:1px solid var(--agro-line); }
+@media(max-width:470px) {
+  #agro-careers .agro-hero-actions { gap:.6rem; }
+  #agro-careers .agro-hero-actions a { padding:.56rem .74rem; gap:.44rem; }
+  #agro-careers .agro-priority { grid-column:auto; grid-template-columns:1fr; grid-template-rows:auto 1fr auto; }
+  #agro-careers .agro-priority .agro-card-footer { padding:.3rem 0 0; border-left:0; border-top:1px solid var(--agro-line); }
+  #agro-careers .agro-history { padding:.75rem; }
+  #agro-careers .agro-event { grid-template-columns:3.7rem minmax(0,1fr); gap:.65rem; }
+  #agro-careers .agro-event-date { min-height:3.75rem; }
+  #agro-careers .agro-event-month { font-size:.68rem; letter-spacing:.01em; }
+}
+#agro-careers .agro-filter-fields { display:grid; grid-template-columns:minmax(140px,1.25fr) minmax(160px,1.15fr) minmax(115px,.85fr) minmax(110px,.8fr); gap:.65rem; align-items:end; }
+#agro-careers .agro-card-tags { display:flex; flex-wrap:wrap; align-items:center; gap:.34rem; min-width:0; }
+#agro-careers .agro-job-facts { margin:.64rem 0 0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.45rem .7rem; }
+#agro-careers .agro-job-facts dt { font-size:.73rem; color:var(--agro-secondary); }
+#agro-careers .agro-job-facts dd { margin:0; font-weight:650; color:var(--agro-ink); font-size:.84rem; }
+#agro-careers .agro-job-facts time { font-variant-numeric:tabular-nums; }
+#agro-careers .agro-recent-detail { margin-top:.45rem; }
+#agro-careers .agro-recent-detail summary { color:var(--agro-accent); font-weight:650; font-size:.84rem; padding:.20rem .4rem; border-radius:7px; }
+#agro-careers .agro-card-actions { display:flex; align-items:center; flex-wrap:wrap; gap:.1rem .65rem; }
+#agro-careers .agro-favorite { background:var(--agro-card); color:var(--agro-ink); border:1px solid var(--agro-line); border-radius:9px; min-height:42px; font:650 .83rem "DM Sans",system-ui,sans-serif; padding:.38rem .65rem; }
+#agro-careers .agro-favorite[aria-pressed="true"] { background:var(--agro-tag); }
+#agro-careers .agro-filter-fields:has([data-agro-affinity-field]:not([hidden])) {
+  grid-template-columns:minmax(140px,1.2fr) minmax(160px,1.12fr) minmax(115px,.85fr) minmax(85px,.6fr) minmax(115px,.85fr);
+}
+@media(max-width:780px) {
+  #agro-careers .agro-filter-fields,
+  #agro-careers .agro-filter-fields:has([data-agro-affinity-field]:not([hidden])) {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+@media(max-width:370px) { #agro-careers .agro-job-facts { grid-template-columns:1fr; } }
+
+/* Vacancy card content */
+#agro-careers .agro-card {
+  --agro-panel:light-dark(rgba(249,253,247,.68),rgba(19,37,27,.40));
+}
+#agro-careers .agro-card-meta { align-items:center; }
+#agro-careers .agro-published {
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:.15rem .36rem;
+  color:var(--agro-secondary); font-size:.74rem;
+}
+#agro-careers .agro-card .agro-published time { font-size:.76rem; color:var(--agro-ink); }
+#agro-careers .agro-card-main { min-width:0; }
+#agro-careers .agro-card-summary {
+  margin:.35rem 0 0; color:var(--agro-secondary); max-width:58ch; font-size:.92rem; line-height:1.55;
+}
+#agro-careers .agro-job-facts {
+  margin:.66rem 0 0; padding:.56rem .66rem; gap:.38rem .72rem;
+  border:1px solid var(--agro-line); border-radius:11px; background:var(--agro-panel);
+}
+#agro-careers .agro-job-facts dt { font-size:.73rem; font-weight:500; }
+#agro-careers .agro-job-facts dd { font-size:.84rem; line-height:1.34; }
+#agro-careers .agro-job-dates { display:grid; gap:.34rem; margin-top:.58rem; }
+#agro-careers .agro-date-note {
+  display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:.24rem .70rem;
+  border-inline-start:3px solid var(--agro-accent); border-radius:6px 9px 9px 6px;
+  background:var(--agro-panel); padding:.42rem .62rem; color:var(--agro-secondary);
+  font-size:.78rem; line-height:1.35; font-weight:600;
+}
+#agro-careers .agro-date-note time { color:var(--agro-ink); font-size:.86rem; font-weight:700; font-variant-numeric:tabular-nums; }
+#agro-careers .agro-closure-evidence { margin:.02rem 0 0; color:var(--agro-secondary); font-size:.79rem; line-height:1.45; }
+#agro-careers .agro-card .agro-recent-detail p {
+  margin:.15rem 0 0; color:var(--agro-secondary); font-size:.85rem; line-height:1.48;
+}
+#agro-careers .agro-card-footer { display:grid; gap:.42rem; padding-top:.46rem; min-width:0; }
+#agro-careers .agro-card .agro-requirement-details {
+  border:1px solid var(--agro-line); border-radius:11px; background:var(--agro-panel);
+}
+#agro-careers .agro-card .agro-requirement-details summary {
+  display:flex; align-items:center; justify-content:space-between; gap:.45rem; min-height:44px;
+  padding:.44rem .65rem; border-radius:10px; color:var(--agro-ink); list-style:none;
+}
+#agro-careers .agro-requirement-details summary::-webkit-details-marker { display:none; }
+#agro-careers .agro-requirement-details summary::after {
+  content:""; inline-size:.44rem; block-size:.44rem; flex:none; border:solid currentColor;
+  border-width:0 1.5px 1.5px 0; transform:rotate(45deg); margin:.05rem .15rem .16rem 0;
+}
+#agro-careers .agro-requirement-details[open] summary::after { transform:rotate(225deg); margin-block:.22rem 0; }
+#agro-careers .agro-requirement-details:not([open]) .agro-when-open,
+#agro-careers .agro-requirement-details[open] .agro-when-closed { display:none; }
+#agro-careers .agro-card .agro-requirements {
+  display:grid; gap:.52rem; border-top:1px solid var(--agro-line); padding:.56rem .65rem .65rem;
+  font-size:.84rem; line-height:1.46; color:var(--agro-ink);
+}
+#agro-careers .agro-requirement-list { display:grid; gap:.40rem; margin:0; padding-inline-start:.94rem; list-style:disc; }
+#agro-careers .agro-requirement-list li::marker { color:var(--agro-accent); }
+#agro-careers .agro-requirement-label {
+  display:block; color:var(--agro-accent); font-size:.79rem; line-height:1.3; font-weight:700; margin-bottom:.11rem;
+}
+
+#agro-careers .agro-job-careers { grid-column:1/-1; }
+#agro-careers .agro-career-list {
+  display:flex; flex-wrap:wrap; gap:.32rem; list-style:none; margin:.24rem 0 0; padding:0;
+}
+#agro-careers .agro-career-list li {
+  border:1px solid var(--agro-line); border-radius:999px;
+  padding:.16rem .48rem; background:var(--agro-card); overflow-wrap:anywhere;
+}
+#agro-careers .agro-career-list li[data-matched] {
+  border-color:var(--agro-accent); background:var(--agro-tag);
+}
+#agro-careers .agro-related-careers {
+  margin-top:.35rem; color:var(--agro-secondary); font-size:.76rem; font-weight:500;
+}
+#agro-careers .agro-card-actions { gap:.32rem .50rem; }
+#agro-careers .agro-card .agro-job-link {
+  min-height:42px; padding:.35rem .60rem; border-radius:9px; border:1px solid transparent; text-decoration:none;
+}
+@media (hover: hover) {
+  #agro-careers .agro-cta:hover { background-color: #effbce; }
+  #agro-careers .agro-history-jump:hover { background-color: #315442; }
+
+  #agro-careers .agro-switch button:hover:not(:disabled) {
+    background-color: var(--agro-tab-hover);
+  }
+  #agro-careers .agro-favorite[aria-pressed="true"]:hover:not(:disabled) {
+    background-color: var(--agro-card);
+    border-color: var(--agro-accent);
+  }
+  #agro-careers .agro-switch button[aria-pressed="true"]:hover:not(:disabled) {
+    background-color: color-mix(in srgb, var(--agro-accent) 88%, var(--agro-bg));
+  }
+  #agro-careers :is(.agro-source, .agro-favorite, .agro-more):hover:not(:disabled),
+  #agro-careers .agro-field select:hover:not(:disabled),
+  #agro-careers :is(.agro-requirement-details, .agro-recent-detail) summary:hover {
+    background-color: var(--agro-action-hover);
+  }
+  #agro-careers .agro-card .agro-job-link:hover {
+    border-color: var(--agro-line);
+    background-color: var(--agro-action-hover);
+    text-decoration: underline;
+  }
+}
