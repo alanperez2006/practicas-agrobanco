@@ -1,3 +1,4 @@
+import { AreaMark } from './area-mark';
 import { affinityLevels } from '../lib/careers';
 import type { Affinity, CareerDetails } from '../lib/careers';
 import { normalize, practiceNames, readableDate, sourceLink } from '../lib/vacancies';
@@ -139,11 +140,18 @@ export function VacancyCard({
       <div className="agro-card-main">
         <div className="agro-card-heading">
           <h3 aria-label={row.title}>{label}</h3>
-          <span className="agro-vacancy-icon" data-icon={icon} aria-hidden="true" />
+          <AreaMark icon={icon} />
         </div>
         <div className="agro-card-meta">
-          {practice && <span>Práctica {practice}</span>}
-          {affinity && <span className="agro-fit" data-tone={affinity}>Afinidad {affinityLevels[affinity].label.toLowerCase()}</span>}
+          {practice && (
+            <span className="agro-practice">
+              <svg viewBox="0 0 30 22" width="28" height="21" stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round" fill="none" aria-hidden="true">
+                <path d="m1 7 14-5 14 5-14 5z M6 9v8q9 5 18 0V9 M28 7v8" />
+              </svg>
+              Práctica {practice}
+            </span>
+          )}
+          {affinity && <span className="agro-fit" data-tone={affinity}><span className="agro-sr-only">Afinidad </span>{affinityLevels[affinity].label}</span>}
           {recent && <span className="agro-fit" data-tone="high">{recent.label}</span>}
           {(view === 'saved' || row.status === 'closed') && (
             <span className="agro-fit" data-tone="low">{row.status === 'open' ? 'Disponible' : 'Cerrada'}</span>
@@ -184,7 +192,10 @@ export function VacancyCard({
           aria-label={(favorite ? 'Quitar de favoritos: ' : 'Marcar como favorito: ') + row.title}
           onClick={onFavorite}
         >
-          <span aria-hidden="true">{favorite ? '♥' : '♡'}</span> Favorito
+          <svg aria-hidden="true" viewBox="0 0 24 23" width="25" height="24" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" fill={favorite ? 'currentColor' : 'none'}>
+            <path d="M12 21C9.3 18.4 1.5 13 1.5 7.8 1.5 1.6 9-.2 12 5.2 15-.2 22.5 1.6 22.5 7.8 22.5 13 14.7 18.4 12 21Z" />
+          </svg>
+          Favorito
         </button>
       </div>
     </article>

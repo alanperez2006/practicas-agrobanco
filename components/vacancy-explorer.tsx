@@ -116,16 +116,12 @@ export function VacancyExplorer() {
     <>
       <ExplorerLanding
         openCount={openCount}
-        careerCount={snapshot ? careerIndex.availableCount : undefined}
         reviewed={snapshot ? readableDate(snapshot.reviewed) || 'Sin confirmar' : '—'}
       />
       <section className="agro-content agro-shell" aria-label="Registro de vacantes">
         <div className="agro-explorer" id="agro-explorer">
           <header className="agro-header">
             <h2>Explorar vacantes</h2>
-            <a className="agro-source" href="https://www.bumeran.com.pe/perfiles/empresa_banco-agropecuario_2226740.html" target="_blank" rel="noopener noreferrer">
-              Perfil en Bumeran <span className="agro-outbound-icon" aria-hidden="true" />
-            </a>
           </header>
           <div className="agro-controls">
             <span className="agro-engraving agro-filter-branch" aria-hidden="true" />
@@ -162,7 +158,7 @@ export function VacancyExplorer() {
                 aria-controls="agro-extra-filters"
                 onClick={() => setFiltersOpen(!filtersOpen)}
               >
-                <span className="agro-filter-icon" aria-hidden="true" /> Filtros{filterCount > 0 ? ` (${filterCount})` : ''} <span aria-hidden="true">⌄</span>
+                <span className="agro-filter-icon" aria-hidden="true" /> Filtros{filterCount > 0 ? ` (${filterCount})` : ''}
               </button>
               <div className="agro-extra-filters" id="agro-extra-filters" data-open={filtersOpen}>
                 <label className="agro-field">
@@ -197,7 +193,9 @@ export function VacancyExplorer() {
               </div>
             </div>
           </div>
-          <p className="agro-results" role="status">{results}</p>
+          <p className="agro-results" role="status" data-redundant={view === 'open' && shown.length === openCount}>
+            {results}
+          </p>
           <div className="agro-cards">
             {shown.map(({ row, careers, fit }) => {
               const id = vacancyId(row);
@@ -219,6 +217,12 @@ export function VacancyExplorer() {
           </div>
         </div>
         <ChangeHistory snapshot={snapshot} failed={failed} />
+        <footer className="agro-directory">
+          {snapshot && <span>{careerIndex.availableCount} carreras mencionadas en los avisos disponibles</span>}
+          <a className="agro-source" href="https://www.bumeran.com.pe/perfiles/empresa_banco-agropecuario_2226740.html" target="_blank" rel="noopener noreferrer">
+            Perfil en Bumeran <span className="agro-outbound-icon" aria-hidden="true" />
+          </a>
+        </footer>
       </section>
     </>
   );
