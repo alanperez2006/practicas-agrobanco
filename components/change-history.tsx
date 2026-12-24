@@ -43,6 +43,7 @@ export function ChangeHistory({ snapshot, failed }: { snapshot: VacancySnapshot 
   return (
     <section className="agro-history" id="agro-history" aria-labelledby="agro-history-heading">
       <header className="agro-history-header">
+        <span className="agro-engraving" aria-hidden="true" />
         <div>
           <h2 id="agro-history-heading"><span className="agro-book-icon" aria-hidden="true" />Historial de cambios</h2>
           <p>Publicaciones, cambios de requisitos y cierres confirmados.</p>
