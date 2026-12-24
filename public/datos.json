@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "reviewed": "2026-12-23",
+  "reviewed": "2026-12-24",
   "rows": [
     {
       "title": "Practicante Preprofesional de Inteligencia de Negocios",
@@ -15,7 +15,146 @@
       "education": "Últimos ciclos",
       "location": "San Isidro, Lima",
       "workMode": "Presencial",
-      "deadline": ""
+      "deadline": "",
+      "careers": [
+        "Economía",
+        "Estadística",
+        "Ingeniería de Sistemas",
+        "Ingeniería Informática",
+        "Ingeniería de Software"
+      ],
+      "acceptsRelatedCareers": true
+    },
+    {
+      "title": "Practicante Pre Profesional de Seguimiento de Portafolio (Riesgos) - Sector Financiero",
+      "url": "https://www.bumeran.com.pe/empleos/practicante-pre-profesional-de-seguimiento-de-portafolio-riesgos-sector-financiero-banco-agropecuario-1118709777.html",
+      "published": "2026-12-23",
+      "summary": "Extrae datos con SQL y R, actualiza tableros, prepara reportes de alerta temprana, portafolio y desembolsos y apoya la automatización de procesos.",
+      "requirements": "Formación · Estudiante de Economía, Estadística, Administración o afines.\nObligatorio · SQL básico y Office avanzado (Excel, PowerPoint y Word).\nDeseable · Python y Power BI.",
+      "fit": "Parcial",
+      "reason": "El análisis de datos y la automatización son compatibles con Sistemas. Su aceptación como carrera afín queda por confirmar.",
+      "status": "open",
+      "practiceType": "pre",
+      "education": "Estudiante",
+      "location": "San Isidro, Lima",
+      "workMode": "Presencial",
+      "deadline": "",
+      "careers": [
+        "Economía",
+        "Estadística",
+        "Administración"
+      ],
+      "acceptsRelatedCareers": true
+    },
+    {
+      "title": "Practicante de Logística (Mesa de partes)",
+      "url": "https://www.bumeran.com.pe/empleos/practicante-de-logistica-mesa-de-partes-banco-agropecuario-1118710510.html",
+      "published": "2026-12-24",
+      "summary": "Registra visitantes y documentos, da seguimiento a los procesos logísticos y prepara indicadores, reportes y trámites de pago.",
+      "requirements": "Formación · Estudiante o egresado de Administración, Negocios, Contabilidad, Ingeniería Industrial o afines.\nObligatorio · Excel intermedio.\nDeseable · Manejo de SPRINT.",
+      "fit": "Baja",
+      "reason": "Predominan el trámite documentario y los pagos. La aceptación de Sistemas como carrera afín queda por confirmar.",
+      "status": "open",
+      "practiceType": "both",
+      "education": "Estudiante o egresado",
+      "location": "San Isidro, Lima",
+      "workMode": "Presencial",
+      "deadline": "",
+      "careers": [
+        "Administración",
+        "Negocios",
+        "Contabilidad",
+        "Ingeniería Industrial"
+      ],
+      "acceptsRelatedCareers": true
+    },
+    {
+      "title": "Practicante Profesional de Logística (Arrendamiento y Contrataciones)",
+      "url": "https://www.bumeran.com.pe/empleos/practicante-profesional-de-logistica-arrendamiento-y-contrataciones-banco-agropecuario-1118710502.html",
+      "published": "2026-12-24",
+      "summary": "Prepara reportes y tramita pagos de alquileres a proveedores.",
+      "requirements": "Formación · Egresado de Administración, Negocios, Ingeniería Industrial, Derecho o afines.\nIndispensable · Excel intermedio a avanzado.\nConocimientos · Compras y contrataciones.",
+      "fit": "Baja",
+      "reason": "Se centra en alquileres y compras. La aceptación de Sistemas como carrera afín queda por confirmar.",
+      "status": "open",
+      "practiceType": "pro",
+      "education": "Egresado",
+      "location": "San Isidro, Lima",
+      "workMode": "Presencial",
+      "deadline": "",
+      "careers": [
+        "Administración",
+        "Negocios",
+        "Ingeniería Industrial",
+        "Derecho"
+      ],
+      "acceptsRelatedCareers": true
+    },
+    {
+      "title": "Practicante Profesional de Viáticos (Logística)",
+      "url": "https://www.bumeran.com.pe/empleos/practicante-profesional-de-viaticos-logistica-banco-agropecuario-1118710499.html",
+      "published": "2026-12-24",
+      "summary": "Apoya el registro de viáticos y de entregas de dinero sujetas a rendición de cuentas.",
+      "requirements": "Formación · Egresado de Administración, Negocios, Contabilidad, Ingeniería Industrial o afines.\nDeseable · Conocimientos de viáticos y manejo de SPRINT.",
+      "fit": "Baja",
+      "reason": "La función es registrar viáticos. La aceptación de Sistemas como carrera afín queda por confirmar.",
+      "status": "open",
+      "practiceType": "pro",
+      "education": "Egresado",
+      "location": "San Isidro, Lima",
+      "workMode": "Presencial",
+      "deadline": "",
+      "careers": [
+        "Administración",
+        "Negocios",
+        "Contabilidad",
+        "Ingeniería Industrial"
+      ],
+      "acceptsRelatedCareers": true
+    },
+    {
+      "title": "Practicante Profesional de Logística (Flota)",
+      "url": "https://www.bumeran.com.pe/empleos/practicante-profesional-de-logistica-flota-banco-agropecuario-1118710464.html",
+      "published": "2026-12-24",
+      "summary": "Apoya la gestión del mantenimiento preventivo y correctivo de la flota y la capacitación del personal con vehículos asignados.",
+      "requirements": "Formación · Egresado universitario de Administración, Ingeniería Industrial, Ingeniería Mecánica, Ingeniería de Transportes o afines.\nExperiencia · Gestión del mantenimiento preventivo y correctivo de flotas.\nObligatorio · Excel intermedio, gestión de flotas, normativa del MTC y control de combustible y GPS.",
+      "fit": "Baja",
+      "reason": "Exige experiencia en mantenimiento vehicular. La aceptación de Sistemas como carrera afín queda por confirmar.",
+      "status": "open",
+      "practiceType": "both",
+      "education": "Egresado universitario",
+      "location": "San Isidro, Lima",
+      "workMode": "Presencial",
+      "deadline": "",
+      "careers": [
+        "Administración",
+        "Ingeniería Industrial",
+        "Ingeniería Mecánica",
+        "Ingeniería de Transportes"
+      ],
+      "acceptsRelatedCareers": true
+    },
+    {
+      "title": "Practicante de Marketing- Sector Financiero",
+      "url": "https://www.bumeran.com.pe/empleos/practicante-de-marketing-sector-financiero-banco-agropecuario-1118710423.html",
+      "published": "2026-12-24",
+      "summary": "Apoya el seguimiento del plan de marketing.",
+      "requirements": "Formación · Estudiante de Marketing, Comunicaciones, Publicidad, Arte y Diseño Empresarial o afines.\nObligatorio · Desarrollo de piezas gráficas y materiales institucionales, Adobe Illustrator, Photoshop e InDesign.\nHabilidades · Organización, creatividad, comunicación, adaptabilidad y trabajo en equipo para elaborar, ejecutar y seguir el plan de marketing.",
+      "fit": "Baja",
+      "reason": "Prioriza diseño y comunicación institucional. La aceptación de Sistemas como carrera afín queda por confirmar.",
+      "status": "open",
+      "practiceType": "pre",
+      "education": "Estudiante",
+      "location": "San Isidro, Lima",
+      "workMode": "Presencial",
+      "deadline": "",
+      "careers": [
+        "Marketing",
+        "Comunicaciones",
+        "Publicidad",
+        "Arte y Diseño Empresarial"
+      ],
+      "acceptsRelatedCareers": true
     },
     {
       "title": "Practicante Profesional de Finanzas",
@@ -30,7 +169,15 @@
       "education": "Egresado",
       "location": "San Isidro, Lima",
       "workMode": "Presencial",
-      "deadline": ""
+      "deadline": "",
+      "careers": [
+        "Economía",
+        "Ingeniería Económica",
+        "Administración",
+        "Estadística",
+        "Ingeniería Industrial"
+      ],
+      "acceptsRelatedCareers": true
     },
     {
       "title": "Practicante Profesional de Infraestructura (Logística)",
@@ -45,7 +192,12 @@
       "education": "Egresado o bachiller",
       "location": "San Isidro, Lima",
       "workMode": "Presencial",
-      "deadline": ""
+      "deadline": "",
+      "careers": [
+        "Arquitectura",
+        "Ingeniería Civil"
+      ],
+      "acceptsRelatedCareers": true
     },
     {
       "title": "Practicante Profesional de Logística - Almacén",
@@ -60,7 +212,14 @@
       "education": "Egresado",
       "location": "San Juan de Miraflores, Lima",
       "workMode": "Presencial",
-      "deadline": ""
+      "deadline": "",
+      "careers": [
+        "Administración",
+        "Negocios",
+        "Contabilidad",
+        "Ingeniería Industrial"
+      ],
+      "acceptsRelatedCareers": true
     },
     {
       "title": "Practicante de Legal - Sector Financiero",
@@ -75,7 +234,11 @@
       "education": "Egresado",
       "location": "San Isidro, Lima",
       "workMode": "Presencial",
-      "deadline": ""
+      "deadline": "",
+      "careers": [
+        "Derecho"
+      ],
+      "acceptsRelatedCareers": false
     },
     {
       "title": "Practicante Profesional de Recuperaciones y Cobranzas (Cartera Judicial)",
@@ -90,7 +253,13 @@
       "education": "Egresado",
       "location": "San Isidro, Lima",
       "workMode": "Presencial",
-      "deadline": ""
+      "deadline": "",
+      "careers": [
+        "Derecho",
+        "Economía",
+        "Administración"
+      ],
+      "acceptsRelatedCareers": true
     },
     {
       "title": "Practicante Profesional de Recuperaciones y Cobranzas (Cartera Judicial)",
@@ -106,7 +275,13 @@
       "education": "Egresado",
       "location": "San Isidro, Lima",
       "workMode": "Presencial",
-      "deadline": ""
+      "deadline": "",
+      "careers": [
+        "Derecho",
+        "Economía",
+        "Administración"
+      ],
+      "acceptsRelatedCareers": true
     },
     {
       "title": "Practicante de Negocios y Seguros - Sector Financiero",
@@ -122,10 +297,59 @@
       "education": "Últimos ciclos",
       "location": "San Isidro, Lima",
       "workMode": "Presencial",
-      "deadline": ""
+      "deadline": "",
+      "careers": [
+        "Administración",
+        "Economía",
+        "Ingeniería Industrial",
+        "Contabilidad"
+      ],
+      "acceptsRelatedCareers": true
     }
   ],
   "history": [
+    {
+      "date": "2026-12-24",
+      "title": "Practicante de Logística (Mesa de partes)",
+      "change": "Vacante nueva",
+      "detail": "Admite estudiantes o egresados y ofrece ambos convenios. Pide Excel intermedio y valora el manejo de SPRINT.",
+      "jobId": "1118710510"
+    },
+    {
+      "date": "2026-12-24",
+      "title": "Practicante Profesional de Logística (Arrendamiento y Contrataciones)",
+      "change": "Vacante nueva",
+      "detail": "Exige egreso y Excel intermedio a avanzado. Pide conocimientos de compras y contrataciones.",
+      "jobId": "1118710502"
+    },
+    {
+      "date": "2026-12-24",
+      "title": "Practicante Profesional de Viáticos (Logística)",
+      "change": "Vacante nueva",
+      "detail": "Pide egreso y considera deseables los conocimientos de viáticos y el manejo de SPRINT.",
+      "jobId": "1118710499"
+    },
+    {
+      "date": "2026-12-24",
+      "title": "Practicante Profesional de Logística (Flota)",
+      "change": "Vacante nueva",
+      "detail": "Menciona ambos convenios, aunque exige egreso universitario, experiencia en mantenimiento de flotas y Excel intermedio.",
+      "jobId": "1118710464"
+    },
+    {
+      "date": "2026-12-24",
+      "title": "Practicante de Marketing- Sector Financiero",
+      "change": "Vacante nueva",
+      "detail": "Práctica preprofesional para estudiantes con conocimientos de diseño gráfico y manejo de Illustrator, Photoshop e InDesign.",
+      "jobId": "1118710423"
+    },
+    {
+      "date": "2026-12-24",
+      "title": "Practicante Pre Profesional de Seguimiento de Portafolio (Riesgos) - Sector Financiero",
+      "change": "Vacante nueva",
+      "detail": "Práctica preprofesional publicada el 23/12/2026 para análisis de riesgos. Pide SQL básico y Office avanzado. Python y Power BI son deseables.",
+      "jobId": "1118709777"
+    },
     {
       "date": "2026-12-22",
       "title": "Practicante Profesional de Recuperaciones y Cobranzas (Cartera Judicial)",
@@ -148,5 +372,5 @@
       "jobId": ""
     }
   ],
-  "historyCount": 3
+  "historyCount": 9
 }
