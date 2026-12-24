@@ -2,7 +2,7 @@ import { AreaMark, type AreaIcon } from './area-mark';
 import { BumeranLink } from './bumeran-link';
 import { affinityLevels, type Affinity, type CareerDetails } from '../lib/careers';
 import { normalize, practiceNames, readableDate, sourceLink } from '../lib/vacancies';
-import type { RecentChange, Vacancy, ViewStatus } from '../lib/vacancies';
+import type { VacancyChanges, Vacancy, ViewStatus } from '../lib/vacancies';
 
 const vacancyThemes: { icon: AreaIcon; title: RegExp }[] = [
   { icon: 'data', title: /inteligencia de negocios|ciencia de datos|analitica|analisis de datos|business intelligence/ },
@@ -98,7 +98,7 @@ interface VacancyCardProps {
   careers: CareerDetails;
   career: string;
   affinity: Affinity | '';
-  recent?: RecentChange;
+  changes?: VacancyChanges;
   view: ViewStatus;
   favorite: boolean;
   onFavorite: () => void;
@@ -163,12 +163,36 @@ function RequirementList({ row, careers, career, affinity }: Pick<VacancyCardPro
   );
 }
 
+function ChangeNote({ changes }: { changes: VacancyChanges }) {
+  return (
+    <details className="agro-change-note">
+      <summary>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M3 11a9 9 0 1 1 2.1 7M3 5.5V11h5.5M12 7v5l3.4 2.1" />
+        </svg>
+        Ver qué cambió
+      </summary>
+      <ol>
+        {changes.events.map(({ change, date, detail }, index) => (
+          <li key={index}>
+            <div>
+              <strong>{change}</strong>
+              {readableDate(date) && <time dateTime={date}>{readableDate(date)}</time>}
+            </div>
+            {detail && <p>{detail}</p>}
+          </li>
+        ))}
+      </ol>
+    </details>
+  );
+}
+
 export function VacancyCard({
-  row, careers, career, affinity, recent, view, favorite, onFavorite,
+  row, careers, career, affinity, changes, view, favorite, onFavorite,
 }: VacancyCardProps) {
   const href = sourceLink(row.url);
   const practice = row.practiceType ? practiceNames[row.practiceType] : '';
-  const status = row.status === 'closed' ? 'Cerrada' : view === 'saved' ? 'Disponible' : recent?.label;
+  const status = row.status === 'closed' ? 'Cerrada' : view === 'saved' ? 'Disponible' : changes?.recentLabel;
 
   return (
     <article className="agro-card" data-fit={affinity || undefined}>
@@ -192,9 +216,7 @@ export function VacancyCard({
         {row.summary && <p className="agro-card-summary">{row.summary}</p>}
         <RequirementList row={row} careers={careers} career={career} affinity={affinity} />
         <VacancyDates row={row} />
-        {recent?.label === 'Actualizada' && recent.detail && (
-          <p className="agro-recent-detail"><strong>Último cambio</strong> · {recent.detail}</p>
-        )}
+        {changes && <ChangeNote changes={changes} />}
       </div>
       <div className="agro-card-footer">
         {href && <BumeranLink href={href} />}
