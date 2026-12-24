@@ -131,34 +131,68 @@ export async function fetchVacancies(signal: AbortSignal): Promise<VacancySnapsh
   };
 }
 
-export interface RecentChange {
-  date: string;
-  label: 'Nueva' | 'Actualizada';
-  detail?: string;
+export interface VacancyChanges {
+  recentLabel?: 'Nueva' | 'Actualizada';
+  events: HistoryEvent[];
 }
 
-export function currentChanges(snapshot: VacancySnapshot, now = new Date()) {
-  const byId = new Map<string, RecentChange>();
-  const byTitle = new Map<string, string>();
+function movementType(change: string) {
+  const value = normalize(change);
+  if (/cierre|cerrad/.test(value)) return 'closed';
+  if (/reapert|reabiert|actualiz|cambi|modific|requisit|funcion|postulacion/.test(value)) return 'update';
+  if (/nueva|nuevo|^publicacion/.test(value)) return 'new';
+}
 
+// El plazo de siete días solo afecta a las etiquetas. La ficha conserva todos
+// los movimientos disponibles del aviso, aunque ya no se considere reciente.
+export function indexChanges(snapshot: VacancySnapshot, now = new Date()) {
+  const byId = new Map<string, VacancyChanges>();
+  const byTitle = new Map<string, string>();
+  const rows = new Map<string, Vacancy>();
   for (const row of snapshot.rows) {
+    const id = vacancyId(row);
+    rows.set(id, row);
     const title = normalize(row.title);
-    byTitle.set(title, byTitle.has(title) ? '' : vacancyId(row));
+    byTitle.set(title, byTitle.has(title) ? '' : id);
   }
 
   const today = Date.parse(limaCalendar.format(now) + 'T00:00:00Z');
-  for (const event of snapshot.history) {
-    if (!event.date || !isoDate.test(event.date)) continue;
-
-    const elapsed = (today - Date.parse(event.date + 'T00:00:00Z')) / 86_400_000;
-    if (!Number.isFinite(elapsed) || elapsed < 0 || elapsed >= 7) continue;
-
-    const change = normalize(event.change);
-    const label = /nueva|nuevo|^publicacion/.test(change) ? 'Nueva'
-      : /reapert|actualiz|cambi/.test(change) ? 'Actualizada' : '';
+  const events = [...snapshot.history].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
+  for (const event of events) {
     const id = event.jobId || byTitle.get(normalize(event.title ?? ''));
-    if (id && label && (byId.get(id)?.date ?? '') < event.date) {
-      byId.set(id, { date: event.date, label, detail: event.detail });
+    if (!id || !rows.has(id)) continue;
+    const type = movementType(event.change);
+    if (!type && !event.detail?.trim()) continue;
+
+    const group: VacancyChanges = byId.get(id) ?? { events: [] };
+    group.events.push(event);
+    byId.set(id, group);
+    if (group.recentLabel || !event.date || !isoDate.test(event.date)) continue;
+    const elapsed = (today - Date.parse(event.date + 'T00:00:00Z')) / 86_400_000;
+    if (elapsed >= 0 && elapsed < 7) {
+      if (type === 'new') group.recentLabel = 'Nueva';
+      if (type === 'update') group.recentLabel = 'Actualizada';
+    }
+  }
+
+  // Cuando coinciden un alta y un cierre, contextualiza la nueva publicación
+  // sin mezclar en ella los requisitos ni los demás cambios del aviso anterior.
+  for (const [id, group] of byId) {
+    const row = rows.get(id);
+    const published = row?.published;
+    const added = group.events.find(e => e.jobId === id && movementType(e.change) === 'new');
+    const title = normalize(added?.title ?? '');
+    if (!added?.date || !published || !title || normalize(row.title) !== title) continue;
+    const closures = events.filter(e => {
+      const previous = e.jobId && rows.get(e.jobId);
+      return previous && e.jobId !== id && e.date === added.date && movementType(e.change) === 'closed'
+        && previous.published && previous.published < published
+        && normalize(previous.title) === title && normalize(e.title ?? '') === title;
+    });
+    if (closures.length === 1) {
+      group.events.splice(group.events.indexOf(added) + 1, 0, {
+        ...closures[0], change: 'Cierre del aviso anterior',
+      });
     }
   }
   return byId;

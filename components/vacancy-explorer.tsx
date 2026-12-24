@@ -3,8 +3,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { affinityFor, affinityLevels, indexCareers } from '../lib/careers';
 import type { Affinity } from '../lib/careers';
-import { currentChanges, fetchVacancies, normalize, readableDate, vacancyId } from '../lib/vacancies';
+import { indexChanges, fetchVacancies, normalize, readableDate, vacancyId } from '../lib/vacancies';
 import type { VacancySnapshot, ViewStatus } from '../lib/vacancies';
+import { CareerPicker } from './career-picker';
 import { ChangeHistory } from './change-history';
 import { ExplorerLanding } from './explorer-landing';
 import { VacancyCard } from './vacancy-card';
@@ -61,7 +62,7 @@ export function VacancyExplorer() {
   const career = careerIndex.options.some(([key]) => key === selectedCareer) ? selectedCareer : '';
   const currentSort = !career && sort === 'affinity' ? 'recent' : sort;
   const filterCount = Number(Boolean(practice)) + Number(currentSort !== (career ? 'affinity' : 'recent'));
-  const recentChanges = useMemo(() => snapshot ? currentChanges(snapshot) : null, [snapshot]);
+  const changes = useMemo(() => snapshot ? indexChanges(snapshot) : null, [snapshot]);
   const openCount = snapshot?.rows.filter((row) => row.status === 'open').length;
   const tokens = normalize(search).split(/\s+/).filter(Boolean);
   const shown = careerIndex.entries.filter(({ row, careers }) => {
@@ -145,13 +146,7 @@ export function VacancyExplorer() {
                 <span className="agro-search-icon" aria-hidden="true" />
                 <input type="search" placeholder="Buscar vacantes" autoComplete="off" value={search} onChange={(event) => setSearch(event.target.value)} />
               </label>
-              <label className="agro-field agro-career">
-                <span>Carrera</span>
-                <select value={career} onChange={(event) => selectCareer(event.target.value)}>
-                  <option value="">Todas las carreras</option>
-                  {careerIndex.options.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-                </select>
-              </label>
+              <CareerPicker options={careerIndex.options} value={career} onSelect={selectCareer} />
               <button
                 type="button"
                 className="agro-filter-button"
@@ -207,7 +202,7 @@ export function VacancyExplorer() {
                   careers={careers}
                   career={career}
                   affinity={fit}
-                  recent={recentChanges?.get(id)}
+                  changes={changes?.get(id)}
                   view={view}
                   favorite={favorites.has(id)}
                   onFavorite={() => toggleFavorite(id)}
