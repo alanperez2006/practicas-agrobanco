@@ -18,7 +18,6 @@ function VacancyFacts({ row, careers, career, affinity }: {
   affinity: Affinity | '';
 }) {
   const facts = [
-    ['Tipo de práctica', row.practiceType ? practiceNames[row.practiceType] : ''],
     ['Formación', row.education],
     ['Distrito', row.location],
     ['Modalidad', row.workMode],
@@ -84,7 +83,7 @@ function VacancyDates({ row }: { row: Vacancy }) {
   );
 }
 
-function Requirements({ raw }: { raw: string }) {
+function RequirementList({ raw }: { raw: string }) {
   const lines = raw
     .replace(/([.!?])\s+(?=(?:Deseables?|Requisito(?:s)? deseable(?:s)?)\b)/gi, '$1\n')
     .split(/\n+/)
@@ -100,25 +99,17 @@ function Requirements({ raw }: { raw: string }) {
     return parts.map((part) => ({ heading, text: part }));
   });
 
+  if (!points.length) return null;
+
   return (
-    <details className="agro-detail agro-requirement-details">
-      <summary>
-        <span className="agro-when-closed">Ver requisitos</span>
-        <span className="agro-when-open">Ocultar requisitos</span>
-      </summary>
-      <div className="agro-requirements">
-        {points.length > 0 && (
-          <ul className="agro-requirement-list">
-            {points.map(({ heading, text }, index) => (
-              <li key={index}>
-                {heading && <strong className="agro-requirement-label">{heading}</strong>}
-                <span className="agro-requirement-text">{text}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
-    </details>
+    <ul className="agro-requirement-list">
+      {points.map(({ heading, text }, index) => (
+        <li key={index}>
+          {heading && <strong className="agro-requirement-label">{heading}</strong>}
+          <span>{text}</span>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -139,57 +130,62 @@ export function VacancyCard({
   const publication = readableDate(row.published);
   const href = sourceLink(row.url);
   const title = normalize(row.title);
+  const label = row.title.replace(/^Practicante(?:\s+(?:Pre\s*-?\s*profesional|Profesional))?\s+de\s+/i, '');
   const icon = vacancyThemes.find((theme) => theme.title.test(title))?.icon ?? 'general';
+  const practice = row.practiceType ? practiceNames[row.practiceType].toLowerCase() : '';
 
   return (
     <article className="agro-card" data-fit={affinity || undefined}>
-      <div className="agro-card-meta">
-        <div className="agro-card-tags">
+      <div className="agro-card-main">
+        <div className="agro-card-heading">
+          <h3 aria-label={row.title}>{label}</h3>
+          <span className="agro-vacancy-icon" data-icon={icon} aria-hidden="true" />
+        </div>
+        <div className="agro-card-meta">
+          {practice && <span>Práctica {practice}</span>}
           {affinity && <span className="agro-fit" data-tone={affinity}>Afinidad {affinityLevels[affinity].label.toLowerCase()}</span>}
           {recent && <span className="agro-fit" data-tone="high">{recent.label}</span>}
           {(view === 'saved' || row.status === 'closed') && (
             <span className="agro-fit" data-tone="low">{row.status === 'open' ? 'Disponible' : 'Cerrada'}</span>
           )}
         </div>
-        {publication && (
-          <div className="agro-published">
-            <span>Publicada</span><time dateTime={row.published}>{publication}</time>
-          </div>
-        )}
-      </div>
-      <div className="agro-card-main">
-        <div className="agro-card-heading">
-          <h3>{row.title}</h3>
-          <span className="agro-vacancy-icon" data-icon={icon} aria-hidden="true" />
-        </div>
-        {row.summary && <p className="agro-card-summary">{row.summary}</p>}
-        <VacancyFacts row={row} careers={careers} career={career} affinity={affinity} />
-        <VacancyDates row={row} />
-        {recent?.detail && (
-          <details className="agro-recent-detail">
-            <summary>Ver qué cambió</summary>
-            <p>{recent.detail}</p>
-          </details>
-        )}
+        {row.deadline && row.status === 'open' && <VacancyDates row={row} />}
       </div>
       <div className="agro-card-footer">
-        {row.requirements && <Requirements raw={row.requirements} />}
-        <div className="agro-card-actions">
-          {href && (
-            <a className="agro-job-link" href={href} target="_blank" rel="noopener noreferrer">
-              Ver aviso en Bumeran <span aria-hidden="true">↗</span>
-            </a>
-          )}
-          <button
-            type="button"
-            className="agro-favorite"
-            aria-pressed={favorite}
-            aria-label={(favorite ? 'Quitar de favoritos: ' : 'Marcar como favorito: ') + row.title}
-            onClick={onFavorite}
-          >
-            <span aria-hidden="true">{favorite ? '★' : '☆'}</span> Favorito
-          </button>
-        </div>
+        <details className="agro-detail agro-requirement-details">
+          <summary>
+            <span className="agro-when-closed">{row.requirements ? 'Ver requisitos' : 'Ver detalles'}</span>
+            <span className="agro-when-open">{row.requirements ? 'Ocultar requisitos' : 'Ocultar detalles'}</span>
+          </summary>
+          <div className="agro-requirements">
+            {label !== row.title && <p className="agro-original-title">{row.title}</p>}
+            {publication && <p className="agro-published">Publicada <time dateTime={row.published}>{publication}</time></p>}
+            {row.summary && <p className="agro-card-summary">{row.summary}</p>}
+            <VacancyFacts row={row} careers={careers} career={career} affinity={affinity} />
+            {(row.status === 'closed' || !row.deadline) && <VacancyDates row={row} />}
+            {recent?.detail && (
+              <details className="agro-recent-detail">
+                <summary>Ver qué cambió</summary>
+                <p>{recent.detail}</p>
+              </details>
+            )}
+            {row.requirements && <RequirementList raw={row.requirements} />}
+            {href && (
+              <a className="agro-job-link" href={href} target="_blank" rel="noopener noreferrer">
+                Ver aviso en Bumeran <span className="agro-outbound-icon" aria-hidden="true" />
+              </a>
+            )}
+          </div>
+        </details>
+        <button
+          type="button"
+          className="agro-favorite"
+          aria-pressed={favorite}
+          aria-label={(favorite ? 'Quitar de favoritos: ' : 'Marcar como favorito: ') + row.title}
+          onClick={onFavorite}
+        >
+          <span aria-hidden="true">{favorite ? '♥' : '♡'}</span> Favorito
+        </button>
       </div>
     </article>
   );
