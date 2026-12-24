@@ -1,57 +1,66 @@
-import { AreaMark } from './area-mark';
-import { affinityLevels } from '../lib/careers';
-import type { Affinity, CareerDetails } from '../lib/careers';
+import { AreaMark, type AreaIcon } from './area-mark';
+import { BumeranLink } from './bumeran-link';
+import { affinityLevels, type Affinity, type CareerDetails } from '../lib/careers';
 import { normalize, practiceNames, readableDate, sourceLink } from '../lib/vacancies';
 import type { RecentChange, Vacancy, ViewStatus } from '../lib/vacancies';
 
-const vacancyThemes = [
+const vacancyThemes: { icon: AreaIcon; title: RegExp }[] = [
   { icon: 'data', title: /inteligencia de negocios|ciencia de datos|analitica|analisis de datos|business intelligence/ },
+  { icon: 'risk', title: /riesgo|portafolio|seguridad|auditoria/ },
+  { icon: 'desk', title: /mesa de partes|tramite documentario/ },
+  { icon: 'contracts', title: /contratacion|arrendamiento/ },
+  { icon: 'expenses', title: /viaticos/ },
+  { icon: 'fleet', title: /flota|transporte/ },
+  { icon: 'marketing', title: /marketing|comunicacion|publicidad/ },
+  { icon: 'collections', title: /cobranzas|recuperaciones|cartera judicial/ },
+  { icon: 'insurance', title: /seguros/ },
   { icon: 'infrastructure', title: /infraestructura|arquitectura|construccion/ },
-  { icon: 'finance', title: /finanzas|contabilidad|tesoreria|cobranzas|recuperaciones/ },
+  { icon: 'finance', title: /finanzas|contabilidad|tesoreria/ },
   { icon: 'logistics', title: /logistica|almacen|abastecimiento/ },
   { icon: 'legal', title: /\blegal\b|derecho|juridic/ },
 ];
 
-function VacancyFacts({ row, careers, career, affinity }: {
-  row: Vacancy;
-  careers: CareerDetails;
-  career: string;
-  affinity: Affinity | '';
-}) {
-  const facts = [
-    ['Formación', row.education],
-    ['Distrito', row.location],
-    ['Modalidad', row.workMode],
-  ].filter(([, value]) => Boolean(value));
-  const showCareers = careers.labels.size > 0 || careers.related;
-
-  if (!facts.length && !showCareers) return null;
-
+function VacancyHeading({ title }: { title: string }) {
+  const area = title.replace(/^Practicante(?:\s+(?:Pre\s*-?\s*profesional|Profesional))?\s+de\s+/i, '');
+  const [name, ...qualifiers] = area.split(/\s*\(|\s*[–-]\s+/);
+  const subject = qualifiers.map(s => s.replace(/\)$/, '').trim()).join(' · ');
+  const normalized = normalize(title);
+  const icon = vacancyThemes.find(theme => theme.title.test(normalized))?.icon ?? 'general';
   return (
-    <dl className="agro-job-facts">
-      {facts.map(([label, value]) => (
-        <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
-      ))}
-      {showCareers && (
-        <div className="agro-job-careers">
-          <dt>Carreras</dt>
-          <dd>
-            {careers.labels.size > 0 && (
-              <ul className="agro-career-list">
-                {[...careers.labels].map(([key, label]) => (
-                  <li key={key} data-matched={key === career ? '' : undefined}>{label}</li>
-                ))}
-              </ul>
-            )}
-            {affinity === 'medium' ? (
-              <p className="agro-related-careers">Área relacionada. Confirma con Agrobanco si acepta tu carrera como afín.</p>
-            ) : careers.related && (
-              <p className="agro-related-careers">Carreras afines por confirmar</p>
-            )}
-          </dd>
-        </div>
+    <div className="agro-card-heading">
+      <h3 title={title} aria-label={title} data-length={name.length > 26 ? 'xl' : name.length > 24 ? 'long' : undefined}>
+        {name.trim()}
+        {subject && <span>{subject}</span>}
+      </h3>
+      <AreaMark icon={icon} />
+    </div>
+  );
+}
+
+function VacancyFacts({ row }: { row: Vacancy }) {
+  const publication = readableDate(row.published);
+  if (!publication && !row.location && !row.workMode) return null;
+  return (
+    <div className="agro-job-facts">
+      {(row.location || row.workMode) && (
+        <span>
+          <svg viewBox="0 0 20 22" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+            <path d="M17.5 9c0 5-7.5 11.4-7.5 11.4S2.5 14 2.5 9a7.5 7.5 0 1 1 15 0Z" />
+            <circle cx="10" cy="9" r="2.6" />
+          </svg>
+          {[row.location, row.workMode].filter(Boolean).join(' · ')}
+        </span>
       )}
-    </dl>
+      {publication && (
+        <span className="agro-published">
+          <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+            <rect x="2" y="4" width="18" height="16" rx="2" />
+            <path d="M6 2v5m10-5v5M2 10h18M7 14h2m4 0h2" />
+          </svg>
+          <span><span className="agro-date-label">Publicada </span><time dateTime={row.published}>{publication}</time></span>
+        </span>
+      )}
+    </div>
   );
 }
 
@@ -84,7 +93,31 @@ function VacancyDates({ row }: { row: Vacancy }) {
   );
 }
 
-function RequirementList({ raw }: { raw: string }) {
+interface VacancyCardProps {
+  row: Vacancy;
+  careers: CareerDetails;
+  career: string;
+  affinity: Affinity | '';
+  recent?: RecentChange;
+  view: ViewStatus;
+  favorite: boolean;
+  onFavorite: () => void;
+}
+
+// Los avisos anteriores abreviaban algunas carreras en el texto de formación.
+function Training({ text, match }: { text: string; match?: string }) {
+  if (!match) return text;
+  const source = normalize(text);
+  const name = normalize(match);
+  const short = name.replace(/^ingenieria (?:de )?/, '');
+  const term = source.includes(name) ? name : short;
+  const start = source.indexOf(term);
+  if (start < 0) return text;
+  return <>{text.slice(0, start)}<mark title={match}>{text.slice(start, start + term.length)}</mark>{text.slice(start + term.length)}</>;
+}
+
+function RequirementList({ row, careers, career, affinity }: Pick<VacancyCardProps, 'row' | 'careers' | 'career' | 'affinity'>) {
+  const raw = row.requirements;
   const lines = raw
     .replace(/([.!?])\s+(?=(?:Deseables?|Requisito(?:s)? deseable(?:s)?)\b)/gi, '$1\n')
     .split(/\n+/)
@@ -100,91 +133,71 @@ function RequirementList({ raw }: { raw: string }) {
     return parts.map((part) => ({ heading, text: part }));
   });
 
+  if (row.education && !normalize(raw).includes(normalize(row.education))) {
+    points.unshift({ heading: 'Formación', text: row.education });
+  }
+  if (careers.labels.size && !points.some(p => /^(formacion|carreras?)$/.test(normalize(p.heading)) || /(?:ciclos|egresad[oa]) de /i.test(p.text))) {
+    points.unshift({ heading: 'Carreras', text: [...careers.labels.values()].join(', ') });
+  }
   if (!points.length) return null;
 
   return (
-    <ul className="agro-requirement-list">
-      {points.map(({ heading, text }, index) => (
-        <li key={index}>
-          {heading && <strong className="agro-requirement-label">{heading}</strong>}
-          <span>{text}</span>
-        </li>
-      ))}
-    </ul>
+    <section className="agro-requirements">
+      <h4>Requisitos</h4>
+      <ul className="agro-requirement-list">
+        {points.map(({ heading, text }, index) => (
+          <li key={index}>
+            {heading && <strong>{heading}</strong>}
+            {index === 0 || /^(formacion|carreras?)$/.test(normalize(heading))
+              ? <Training text={text} match={careers.labels.get(career)} />
+              : text}
+          </li>
+        ))}
+      </ul>
+      {careers.related && affinity && affinity !== 'high' && (
+        <p className="agro-related-careers">
+          <span aria-hidden="true">i</span> Consulta si tu carrera se acepta como afín.
+        </p>
+      )}
+    </section>
   );
-}
-
-interface VacancyCardProps {
-  row: Vacancy;
-  careers: CareerDetails;
-  career: string;
-  affinity: Affinity | '';
-  recent?: RecentChange;
-  view: ViewStatus;
-  favorite: boolean;
-  onFavorite: () => void;
 }
 
 export function VacancyCard({
   row, careers, career, affinity, recent, view, favorite, onFavorite,
 }: VacancyCardProps) {
-  const publication = readableDate(row.published);
   const href = sourceLink(row.url);
-  const title = normalize(row.title);
-  const label = row.title.replace(/^Practicante(?:\s+(?:Pre\s*-?\s*profesional|Profesional))?\s+de\s+/i, '');
-  const icon = vacancyThemes.find((theme) => theme.title.test(title))?.icon ?? 'general';
-  const practice = row.practiceType ? practiceNames[row.practiceType].toLowerCase() : '';
+  const practice = row.practiceType ? practiceNames[row.practiceType] : '';
+  const status = row.status === 'closed' ? 'Cerrada' : view === 'saved' ? 'Disponible' : recent?.label;
 
   return (
     <article className="agro-card" data-fit={affinity || undefined}>
       <div className="agro-card-main">
-        <div className="agro-card-heading">
-          <h3 aria-label={row.title}>{label}</h3>
-          <AreaMark icon={icon} />
-        </div>
+        <VacancyHeading title={row.title} />
         <div className="agro-card-meta">
           {practice && (
             <span className="agro-practice">
               <svg viewBox="0 0 30 22" width="28" height="21" stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round" fill="none" aria-hidden="true">
                 <path d="m1 7 14-5 14 5-14 5z M6 9v8q9 5 18 0V9 M28 7v8" />
               </svg>
-              Práctica {practice}
+              <span>{row.practiceType === 'both' ? practice : 'Práctica ' + practice.toLowerCase()}</span>
             </span>
           )}
           {affinity && <span className="agro-fit" data-tone={affinity}><span className="agro-sr-only">Afinidad </span>{affinityLevels[affinity].label}</span>}
-          {recent && <span className="agro-fit" data-tone="high">{recent.label}</span>}
-          {(view === 'saved' || row.status === 'closed') && (
-            <span className="agro-fit" data-tone="low">{row.status === 'open' ? 'Disponible' : 'Cerrada'}</span>
-          )}
+          {status && <span className="agro-fit agro-status">{status}</span>}
         </div>
-        {row.deadline && row.status === 'open' && <VacancyDates row={row} />}
+      </div>
+      <div className="agro-card-body">
+        <VacancyFacts row={row} />
+        {row.summary && <p className="agro-card-summary">{row.summary}</p>}
+        <RequirementList row={row} careers={careers} career={career} affinity={affinity} />
+        <VacancyDates row={row} />
+        {recent?.label === 'Actualizada' && recent.detail && (
+          <p className="agro-recent-detail"><strong>Último cambio</strong> · {recent.detail}</p>
+        )}
       </div>
       <div className="agro-card-footer">
-        <details className="agro-detail agro-requirement-details">
-          <summary>
-            <span className="agro-when-closed">{row.requirements ? 'Ver requisitos' : 'Ver detalles'}</span>
-            <span className="agro-when-open">{row.requirements ? 'Ocultar requisitos' : 'Ocultar detalles'}</span>
-          </summary>
-          <div className="agro-requirements">
-            {label !== row.title && <p className="agro-original-title">{row.title}</p>}
-            {publication && <p className="agro-published">Publicada <time dateTime={row.published}>{publication}</time></p>}
-            {row.summary && <p className="agro-card-summary">{row.summary}</p>}
-            <VacancyFacts row={row} careers={careers} career={career} affinity={affinity} />
-            {(row.status === 'closed' || !row.deadline) && <VacancyDates row={row} />}
-            {recent?.detail && (
-              <details className="agro-recent-detail">
-                <summary>Ver qué cambió</summary>
-                <p>{recent.detail}</p>
-              </details>
-            )}
-            {row.requirements && <RequirementList raw={row.requirements} />}
-            {href && (
-              <a className="agro-job-link" href={href} target="_blank" rel="noopener noreferrer">
-                Ver aviso en Bumeran <span className="agro-outbound-icon" aria-hidden="true" />
-              </a>
-            )}
-          </div>
-        </details>
+        {href && <BumeranLink href={href} />}
         <button
           type="button"
           className="agro-favorite"
