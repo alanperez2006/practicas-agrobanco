@@ -1,7 +1,15 @@
 import { affinityLevels } from '../lib/careers';
 import type { Affinity, CareerDetails } from '../lib/careers';
-import { practiceNames, readableDate, sourceLink } from '../lib/vacancies';
+import { normalize, practiceNames, readableDate, sourceLink } from '../lib/vacancies';
 import type { RecentChange, Vacancy, ViewStatus } from '../lib/vacancies';
+
+const vacancyThemes = [
+  { icon: 'data', title: /inteligencia de negocios|ciencia de datos|analitica|analisis de datos|business intelligence/ },
+  { icon: 'infrastructure', title: /infraestructura|arquitectura|construccion/ },
+  { icon: 'finance', title: /finanzas|contabilidad|tesoreria|cobranzas|recuperaciones/ },
+  { icon: 'logistics', title: /logistica|almacen|abastecimiento/ },
+  { icon: 'legal', title: /\blegal\b|derecho|juridic/ },
+];
 
 function VacancyFacts({ row, careers, career, affinity }: {
   row: Vacancy;
@@ -119,7 +127,6 @@ interface VacancyCardProps {
   careers: CareerDetails;
   career: string;
   affinity: Affinity | '';
-  featured: boolean;
   recent?: RecentChange;
   view: ViewStatus;
   favorite: boolean;
@@ -127,13 +134,15 @@ interface VacancyCardProps {
 }
 
 export function VacancyCard({
-  row, careers, career, affinity, featured, recent, view, favorite, onFavorite,
+  row, careers, career, affinity, recent, view, favorite, onFavorite,
 }: VacancyCardProps) {
   const publication = readableDate(row.published);
   const href = sourceLink(row.url);
+  const title = normalize(row.title);
+  const icon = vacancyThemes.find((theme) => theme.title.test(title))?.icon ?? 'general';
 
   return (
-    <article className={featured ? 'agro-card agro-priority' : 'agro-card'} data-fit={affinity || undefined}>
+    <article className="agro-card" data-fit={affinity || undefined}>
       <div className="agro-card-meta">
         <div className="agro-card-tags">
           {affinity && <span className="agro-fit" data-tone={affinity}>Afinidad {affinityLevels[affinity].label.toLowerCase()}</span>}
@@ -149,7 +158,10 @@ export function VacancyCard({
         )}
       </div>
       <div className="agro-card-main">
-        <h3>{row.title}</h3>
+        <div className="agro-card-heading">
+          <h3>{row.title}</h3>
+          <span className="agro-vacancy-icon" data-icon={icon} aria-hidden="true" />
+        </div>
         {row.summary && <p className="agro-card-summary">{row.summary}</p>}
         <VacancyFacts row={row} careers={careers} career={career} affinity={affinity} />
         <VacancyDates row={row} />
@@ -175,7 +187,7 @@ export function VacancyCard({
             aria-label={(favorite ? 'Quitar de favoritos: ' : 'Marcar como favorito: ') + row.title}
             onClick={onFavorite}
           >
-            {favorite ? '★ Favorito' : '☆ Favorito'}
+            <span aria-hidden="true">{favorite ? '★' : '☆'}</span> Favorito
           </button>
         </div>
       </div>
