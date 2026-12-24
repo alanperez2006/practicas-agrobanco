@@ -8,6 +8,7 @@ import type { VacancySnapshot, ViewStatus } from '../lib/vacancies';
 import { ChangeHistory } from './change-history';
 import { ExplorerLanding } from './explorer-landing';
 import { VacancyCard } from './vacancy-card';
+import { BumeranLink } from './bumeran-link';
 
 const initialCareer = 'ingenieria de sistemas';
 const favoriteStorage = 'agrobanco-vacantes-favoritas-v1';
@@ -219,9 +220,7 @@ export function VacancyExplorer() {
         <ChangeHistory snapshot={snapshot} failed={failed} />
         <footer className="agro-directory">
           {snapshot && <span>{careerIndex.availableCount} carreras mencionadas en los avisos disponibles</span>}
-          <a className="agro-source" href="https://www.bumeran.com.pe/perfiles/empresa_banco-agropecuario_2226740.html" target="_blank" rel="noopener noreferrer">
-            Perfil en Bumeran <span className="agro-outbound-icon" aria-hidden="true" />
-          </a>
+          <BumeranLink profile href="https://www.bumeran.com.pe/perfiles/empresa_banco-agropecuario_2226740.html" />
         </footer>
       </section>
     </>
