@@ -41,6 +41,9 @@ export function VacancyExplorer() {
   const [practice, setPractice] = useState('');
   const [affinity, setAffinity] = useState('');
   const [sort, setSort] = useState<SortOrder>('recent');
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const filterCount = Number(Boolean(practice)) + Number(Boolean(affinity)) +
+    Number(sort !== (career ? 'affinity' : 'recent'));
   const [favorites, setFavorites] = useState<Set<string>>(() => new Set());
   const favoritesButton = useRef<HTMLButtonElement>(null);
 
@@ -107,7 +110,7 @@ export function VacancyExplorer() {
     : snapshot ? resultLabel(view, shown.length) : 'Cargando avisos…';
 
   return (
-    <section className="agro-content" aria-label="Registro de vacantes">
+    <section className="agro-content agro-shell" aria-label="Registro de vacantes">
       <div className="agro-overview">
         <div><strong>{openCount ?? '—'}</strong><span>Avisos disponibles</span></div>
         <div><strong>{snapshot ? careerIndex.availableCount : '—'}</strong><span>Carreras mencionadas</span></div>
@@ -139,7 +142,7 @@ export function VacancyExplorer() {
           </div>
           <div className="agro-filter-fields">
             <label className="agro-field">
-              <span>Buscar</span>
+              <span>Buscar vacantes</span>
               <input type="search" placeholder="Cargo o requisito" autoComplete="off" value={search} onChange={(event) => setSearch(event.target.value)} />
             </label>
             <label className="agro-field">
@@ -149,36 +152,47 @@ export function VacancyExplorer() {
                 {careerIndex.options.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
               </select>
             </label>
-            <label className="agro-field">
-              <span>Tipo de práctica</span>
-              <select value={practice} onChange={(event) => setPractice(event.target.value)}>
-                <option value="">Todos los tipos</option>
-                <option value="pre">Preprofesional</option>
-                <option value="pro">Profesional</option>
-              </select>
-            </label>
-            <label className="agro-field" data-agro-affinity-field hidden={!career}>
-              <span>Afinidad</span>
-              <select value={affinity} onChange={(event) => setAffinity(event.target.value)}>
-                <option value="">Todas</option>
-                {(Object.keys(affinityLevels) as Affinity[]).map((level) => (
-                  <option key={level} value={level}>{affinityLevels[level].label}</option>
-                ))}
-              </select>
-            </label>
-            <label className="agro-field">
-              <span>Ordenar por</span>
-              <select value={sort} onChange={(event) => setSort(event.target.value as SortOrder)}>
-                <option value="affinity" hidden={!career} disabled={!career}>Mayor afinidad</option>
-                <option value="recent">Más recientes</option>
-                <option value="oldest">Más antiguas</option>
-              </select>
-            </label>
+            <button
+              type="button"
+              className="agro-mobile-filters"
+              aria-expanded={filtersOpen}
+              aria-controls="agro-extra-filters"
+              onClick={() => setFiltersOpen(!filtersOpen)}
+            >
+              Filtros{filterCount > 0 ? ` (${filterCount})` : ''} <span aria-hidden="true">⌄</span>
+            </button>
+            <div className="agro-extra-filters" id="agro-extra-filters" data-open={filtersOpen}>
+              <label className="agro-field">
+                <span>Tipo de práctica</span>
+                <select value={practice} onChange={(event) => setPractice(event.target.value)}>
+                  <option value="">Todos los tipos</option>
+                  <option value="pre">Preprofesional</option>
+                  <option value="pro">Profesional</option>
+                </select>
+              </label>
+              <label className="agro-field" data-agro-affinity-field hidden={!career}>
+                <span>Afinidad</span>
+                <select value={affinity} onChange={(event) => setAffinity(event.target.value)}>
+                  <option value="">Todas</option>
+                  {(Object.keys(affinityLevels) as Affinity[]).map((level) => (
+                    <option key={level} value={level}>{affinityLevels[level].label}</option>
+                  ))}
+                </select>
+              </label>
+              <label className="agro-field">
+                <span>Ordenar por</span>
+                <select value={sort} onChange={(event) => setSort(event.target.value as SortOrder)}>
+                  <option value="affinity" hidden={!career} disabled={!career}>Mayor afinidad</option>
+                  <option value="recent">Más recientes</option>
+                  <option value="oldest">Más antiguas</option>
+                </select>
+              </label>
+            </div>
           </div>
         </div>
         <p className="agro-results" role="status">{results}</p>
         <div className="agro-cards">
-          {shown.map(({ row, careers, fit }, index) => {
+          {shown.map(({ row, careers, fit }) => {
             const id = vacancyId(row);
             return (
               <VacancyCard
@@ -187,7 +201,6 @@ export function VacancyExplorer() {
                 careers={careers}
                 career={career}
                 affinity={fit}
-                featured={index === 0 && fit === 'high' && row.status === 'open'}
                 recent={recentChanges?.get(id)}
                 view={view}
                 favorite={favorites.has(id)}
