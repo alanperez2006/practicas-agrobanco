@@ -26,6 +26,27 @@
       "acceptsRelatedCareers": true
     },
     {
+      "title": "Practicante Profesional de Recuperaciones y Cobranzas (Cartera Castigada)",
+      "url": "https://www.bumeran.com.pe/empleos/practicante-profesional-de-recuperaciones-y-cobranzas-cartera-castigada-banco-agropecuario-1118712252.html",
+      "published": "2026-12-28",
+      "summary": "Hace seguimiento a expedientes judiciales de recuperación de créditos, actualiza las matrices de cartera castigada y organiza documentación legal.",
+      "requirements": "Formación · Egresado de Derecho, Economía, Administración o carrera afín.\nIndispensable · Excel intermedio.\nDeseable · Experiencia en cobranzas y manejo de procesos judiciales.",
+      "fit": "Baja",
+      "reason": "El trabajo se centra en expedientes judiciales y cartera castigada. Exige egreso y la aceptación de Sistemas como carrera afín queda por confirmar.",
+      "status": "open",
+      "practiceType": "pro",
+      "education": "Egresado",
+      "location": "San Isidro, Lima",
+      "workMode": "Presencial",
+      "deadline": "",
+      "careers": [
+        "Derecho",
+        "Economía",
+        "Administración"
+      ],
+      "acceptsRelatedCareers": true
+    },
+    {
       "title": "Practicante Pre Profesional de Seguimiento de Portafolio (Riesgos) - Sector Financiero",
       "url": "https://www.bumeran.com.pe/empleos/practicante-pre-profesional-de-seguimiento-de-portafolio-riesgos-sector-financiero-banco-agropecuario-1118709777.html",
       "published": "2026-12-23",
@@ -248,7 +269,8 @@
       "requirements": "Formación · Egresado de Derecho, Economía, Administración o carrera afín.\nIndispensable · Excel intermedio.\nDeseable · Experiencia en cobranzas y manejo de procesos judiciales.",
       "fit": "Baja",
       "reason": "El trabajo se centra en expedientes judiciales y cartera castigada. Exige egreso y la aceptación de Sistemas como carrera afín queda por confirmar.",
-      "status": "open",
+      "status": "closed",
+      "evidence": "Bumeran muestra «La empresa finalizó este aviso». Cierre verificado el 28/12/2026.",
       "practiceType": "pro",
       "education": "Egresado",
       "location": "San Isidro, Lima",
@@ -308,6 +330,20 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-28",
+      "title": "Practicante Profesional de Recuperaciones y Cobranzas (Cartera Castigada)",
+      "change": "Vacante nueva",
+      "detail": "Convenio profesional para egresados de Derecho, Economía, Administración o afines. Exige Excel intermedio y valora experiencia en cobranzas y procesos judiciales.",
+      "jobId": "1118712252"
+    },
+    {
+      "date": "2026-12-28",
+      "title": "Practicante Profesional de Recuperaciones y Cobranzas (Cartera Judicial)",
+      "change": "Cierre confirmado",
+      "detail": "Antes permitía postular. Bumeran ahora muestra «La empresa finalizó este aviso».",
+      "jobId": "1118707844"
+    },
     {
       "date": "2026-12-24",
       "title": "Practicante de Logística (Mesa de partes)",
@@ -372,5 +408,5 @@
       "jobId": ""
     }
   ],
-  "historyCount": 9
+  "historyCount": 11
 }
