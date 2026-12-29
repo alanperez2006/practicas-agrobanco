@@ -331,6 +331,27 @@
   ],
   "history": [
     {
+      "date": "2026-12-29",
+      "title": "Practicante Pre Profesional de Seguimiento de Portafolio (Riesgos) - Sector Financiero",
+      "change": "Actualización de Bumeran",
+      "detail": "Bumeran marcó el aviso como actualizado el 29/12/2026. Los requisitos, las funciones principales y los datos de postulación cotejados coinciden con el registro.",
+      "jobId": "1118709777"
+    },
+    {
+      "date": "2026-12-29",
+      "title": "Practicante Profesional de Logística (Arrendamiento y Contrataciones)",
+      "change": "Actualización de Bumeran",
+      "detail": "Bumeran marcó el aviso como actualizado el 29/12/2026. Los requisitos, las funciones principales y los datos de postulación cotejados coinciden con el registro.",
+      "jobId": "1118710502"
+    },
+    {
+      "date": "2026-12-29",
+      "title": "Practicante Profesional de Logística (Flota)",
+      "change": "Actualización de Bumeran",
+      "detail": "Bumeran marcó el aviso como actualizado el 29/12/2026. Los requisitos, las funciones principales y los datos de postulación cotejados coinciden con el registro.",
+      "jobId": "1118710464"
+    },
+    {
       "date": "2026-12-28",
       "title": "Practicante Profesional de Recuperaciones y Cobranzas (Cartera Castigada)",
       "change": "Vacante nueva",
@@ -408,5 +429,5 @@
       "jobId": ""
     }
   ],
-  "historyCount": 11
+  "historyCount": 14
 }
