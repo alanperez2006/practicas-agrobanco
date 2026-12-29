@@ -6,6 +6,7 @@ import type { Affinity } from '../lib/careers';
 import { indexChanges, fetchVacancies, normalize, readableDate, vacancyId } from '../lib/vacancies';
 import type { VacancySnapshot, ViewStatus } from '../lib/vacancies';
 import { CareerPicker } from './career-picker';
+import { FilterPicker } from './filter-picker';
 import { ChangeHistory } from './change-history';
 import { ExplorerLanding } from './explorer-landing';
 import { VacancyCard } from './vacancy-card';
@@ -20,6 +21,21 @@ const views: { value: ViewStatus; label: string }[] = [
 ];
 
 type SortOrder = 'affinity' | 'recent' | 'oldest';
+
+const practiceOptions = [
+  { value: '', label: 'Todos los tipos' },
+  { value: 'pre', label: 'Preprofesional' },
+  { value: 'pro', label: 'Profesional' },
+];
+
+const datedSortOptions: { value: SortOrder; label: string }[] = [
+  { value: 'recent', label: 'Más recientes' },
+  { value: 'oldest', label: 'Más antiguas' },
+];
+const careerSortOptions: typeof datedSortOptions = [
+  { value: 'affinity', label: 'Mayor afinidad' },
+  ...datedSortOptions,
+];
 
 function readFavorites(): Set<string> {
   try {
@@ -157,22 +173,8 @@ export function VacancyExplorer() {
                 <span className="agro-filter-icon" aria-hidden="true" /> Filtros{filterCount > 0 ? ` (${filterCount})` : ''}
               </button>
               <div className="agro-extra-filters" id="agro-extra-filters" data-open={filtersOpen}>
-                <label className="agro-field">
-                  <span>Tipo de práctica</span>
-                  <select value={practice} onChange={(event) => setPractice(event.target.value)}>
-                    <option value="">Todos los tipos</option>
-                    <option value="pre">Preprofesional</option>
-                    <option value="pro">Profesional</option>
-                  </select>
-                </label>
-                <label className="agro-field">
-                  <span>Ordenar por</span>
-                  <select value={currentSort} onChange={(event) => setSort(event.target.value as SortOrder)}>
-                    <option value="affinity" hidden={!career} disabled={!career}>Mayor afinidad</option>
-                    <option value="recent">Más recientes</option>
-                    <option value="oldest">Más antiguas</option>
-                  </select>
-                </label>
+                <FilterPicker label="Tipo de práctica" value={practice} options={practiceOptions} onSelect={setPractice} />
+                <FilterPicker label="Ordenar por" value={currentSort} options={career ? careerSortOptions : datedSortOptions} onSelect={setSort} />
               </div>
               <div className="agro-affinity-buttons" aria-label="Filtrar por afinidad" role="group" hidden={!career}>
                 {(Object.keys(affinityLevels) as Affinity[]).map((level) => (
