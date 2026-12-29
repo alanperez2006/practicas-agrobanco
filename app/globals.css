@@ -226,7 +226,7 @@ body { margin: 0; }
 }
 .agro-search { position: relative; flex: 1.35 1 11rem; }
 .agro-search .agro-search-icon { position: absolute; top: 50%; left: .95rem; transform: translateY(-58%); font-size: 1.2rem; pointer-events: none; }
-.agro-search input { padding-left: 3.05rem; }
+.agro-field.agro-search input { padding-inline-start: 3.05rem; }
 .agro-search input::placeholder { color: #313621; opacity: 1; font-style: italic; }
 .agro-career { position: relative; flex: 1 1 9rem; }
 .agro-field .agro-career-trigger {
