@@ -19,23 +19,26 @@
   font-weight: 700; font-display: swap;
 }
 
-body { margin: 0; background: #f3ead5; }
-#agro-careers {
+html {
   color-scheme: light;
+  --paper: #f3ead5;
+  --texture: url("/herbario-papel.webp");
+  background: var(--texture) center / 470px auto, var(--paper);
+  scrollbar-color: #746e53 var(--paper);
+}
+body { margin: 0; }
+#agro-careers {
   --ink: #0b1e0d;
   --muted: #414d36;
   --forest: #143619;
-  --paper: #f3ead5;
   --light-paper: #fbf2db;
   --rule: #444d28;
   --serif: "Source Serif 4", Georgia, serif;
-  --texture: url("/herbario-papel.webp");
   --margin: clamp(1rem, 3.25vw, 3.3rem);
   --mast-height: clamp(62px, 6vw, 82px);
   min-height: 100vh;
   overflow: clip;
   color: var(--ink);
-  background: var(--texture) center / 470px auto, var(--paper);
   font: 500 1.05rem/1.4 "Barlow Semi Condensed", system-ui, sans-serif;
 }
 #agro-careers *, #agro-careers *::before, #agro-careers *::after { box-sizing: border-box; }
@@ -129,7 +132,8 @@ body { margin: 0; background: #f3ead5; }
   pointer-events: none;
 }
 .agro-tiles {
-  --x: 480; --y: 69; --w: 643; --h: 409;
+  /* El boceto incluye un marco en el extremo superior derecho. */
+  --x: 480; --y: 73; --w: 628; --h: 405;
   width: 100%; height: 100%;
   clip-path: polygon(35% 0,100% 0,100% 100%,11% 100%,11% 77%,0 77%,0 48%,7% 43%,7% 18%,25% 18%,26% 10%,35% 10%);
   mask-image:
