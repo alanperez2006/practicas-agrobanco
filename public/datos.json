@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "reviewed": "2026-12-29",
+  "reviewed": "2026-12-30",
   "rows": [
     {
       "title": "Practicante Preprofesional de Inteligencia de Negocios",
@@ -331,6 +331,27 @@
   ],
   "history": [
     {
+      "date": "2026-12-30",
+      "title": "Practicante Profesional de Recuperaciones y Cobranzas (Cartera Castigada)",
+      "change": "Actualización de Bumeran",
+      "detail": "Bumeran mostró una nueva señal de actualización en el perfil de Banco Agropecuario. El aviso original se abrió y los requisitos, funciones y datos de postulación cotejados coinciden con el registro. Señal observada: «Actualizado hace 1 hora».",
+      "jobId": "1118712252"
+    },
+    {
+      "date": "2026-12-30",
+      "title": "Practicante Profesional de Logística (Arrendamiento y Contrataciones)",
+      "change": "Actualización de Bumeran",
+      "detail": "Bumeran mostró una nueva señal de actualización en el perfil y en el aviso original. Los requisitos, funciones y datos de postulación cotejados coinciden con el registro. Señal observada: «Actualizado hace 41 minutos».",
+      "jobId": "1118710502"
+    },
+    {
+      "date": "2026-12-30",
+      "title": "Practicante Profesional de Logística (Flota)",
+      "change": "Actualización de Bumeran",
+      "detail": "Bumeran mostró una nueva señal de actualización en el perfil y en el aviso original. Los requisitos, funciones y datos de postulación cotejados coinciden con el registro. Señal observada: «Actualizado hace 55 minutos».",
+      "jobId": "1118710464"
+    },
+    {
       "date": "2026-12-29",
       "title": "Practicante Pre Profesional de Seguimiento de Portafolio (Riesgos) - Sector Financiero",
       "change": "Actualización de Bumeran",
@@ -429,5 +450,5 @@
       "jobId": ""
     }
   ],
-  "historyCount": 14
+  "historyCount": 17
 }
