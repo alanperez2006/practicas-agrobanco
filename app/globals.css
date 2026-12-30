@@ -268,8 +268,9 @@ html:has(.agro-career-panel[open]) { overflow: hidden; }
 .agro-career-search .agro-search-icon {
   position: absolute; top: 50%; left: .82rem; transform: translateY(-58%); pointer-events: none; color: #436132;
 }
+.agro-field .agro-career-search input { padding-inline-start: 2.57rem; }
 .agro-career-search input {
-  padding-left: 2.57rem; font-size: 1.07rem; min-height: 41px; background: #fffdf1a6; border-color: #929367;
+  font-size: 1.07rem; min-height: 41px; background: #fffdf1a6; border-color: #929367;
 }
 .agro-career-search input::placeholder { font-style: italic; color: var(--muted); }
 #agro-careers .agro-career-search input:focus {
