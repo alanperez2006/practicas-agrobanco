@@ -1,7 +1,23 @@
 {
   "version": 1,
-  "reviewed": "2026-12-30",
+  "reviewed": "2026-12-31",
   "rows": [
+    {
+      "title": "Practicante Profesional de Recuperaciones y Cobranzas (Cartera Castigada)",
+      "url": "https://www.bumeran.com.pe/empleos/practicante-profesional-de-recuperaciones-y-cobranzas-cartera-castigada-banco-agropecuario-1118716094.html",
+      "published": "2026-12-31",
+      "summary": "",
+      "requirements": "Aviso original inaccesible durante la revisión; requisitos y funciones pendientes de cotejo.",
+      "fit": "Parcial",
+      "reason": "El título identifica Recuperaciones y Cobranzas (Cartera Castigada), pero la aceptación de Sistemas no pudo confirmarse sin abrir el aviso.",
+      "status": "open",
+      "evidence": "Aviso original no abrió en la revisión; contenido pendiente de cotejo.",
+      "practiceType": "pro",
+      "education": "",
+      "location": "San Isidro, Lima",
+      "workMode": "Presencial",
+      "deadline": ""
+    },
     {
       "title": "Practicante Preprofesional de Inteligencia de Negocios",
       "url": "https://www.bumeran.com.pe/empleos/practicante-preprofesional-de-inteligencia-de-negocios-banco-agropecuario-1118687778.html",
@@ -331,6 +347,13 @@
   ],
   "history": [
     {
+      "date": "2026-12-31",
+      "title": "Practicante Profesional de Recuperaciones y Cobranzas (Cartera Castigada)",
+      "change": "Vacante nueva",
+      "detail": "El perfil de Banco Agropecuario mostró «Nuevo · Publicado hace 2 horas» para el ID 1118716094. El aviso original no abrió en la revisión; requisitos y funciones quedaron pendientes de cotejo.",
+      "jobId": "1118716094"
+    },
+    {
       "date": "2026-12-30",
       "title": "Practicante Profesional de Recuperaciones y Cobranzas (Cartera Castigada)",
       "change": "Actualización de Bumeran",
@@ -450,5 +473,5 @@
       "jobId": ""
     }
   ],
-  "historyCount": 17
+  "historyCount": 18
 }
