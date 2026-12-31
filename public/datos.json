@@ -1,22 +1,27 @@
 {
   "version": 1,
-  "reviewed": "2026-12-31",
+  "reviewed": "2026-12-30",
   "rows": [
     {
       "title": "Practicante Profesional de Recuperaciones y Cobranzas (Cartera Castigada)",
       "url": "https://www.bumeran.com.pe/empleos/practicante-profesional-de-recuperaciones-y-cobranzas-cartera-castigada-banco-agropecuario-1118716094.html",
       "published": "2026-12-31",
-      "summary": "",
-      "requirements": "Aviso original inaccesible durante la revisión; requisitos y funciones pendientes de cotejo.",
-      "fit": "Parcial",
-      "reason": "El título identifica Recuperaciones y Cobranzas (Cartera Castigada), pero la aceptación de Sistemas no pudo confirmarse sin abrir el aviso.",
+      "summary": "Hace seguimiento a expedientes judiciales de recuperación de créditos, actualiza las matrices de cartera castigada y organiza documentación legal.",
+      "requirements": "Formación · Egresado de Derecho, Economía, Administración o carrera afín.\nIndispensable · Excel intermedio.\nDeseable · Experiencia en cobranzas y manejo de procesos judiciales.",
+      "fit": "Baja",
+      "reason": "El trabajo se centra en expedientes judiciales y cartera castigada. Exige egreso y la aceptación de Sistemas como carrera afín queda por confirmar.",
       "status": "open",
-      "evidence": "Aviso original no abrió en la revisión; contenido pendiente de cotejo.",
       "practiceType": "pro",
-      "education": "",
+      "education": "Egresado",
       "location": "San Isidro, Lima",
       "workMode": "Presencial",
-      "deadline": ""
+      "deadline": "",
+      "careers": [
+        "Derecho",
+        "Economía",
+        "Administración"
+      ],
+      "acceptsRelatedCareers": true
     },
     {
       "title": "Practicante Preprofesional de Inteligencia de Negocios",
@@ -38,27 +43,6 @@
         "Ingeniería de Sistemas",
         "Ingeniería Informática",
         "Ingeniería de Software"
-      ],
-      "acceptsRelatedCareers": true
-    },
-    {
-      "title": "Practicante Profesional de Recuperaciones y Cobranzas (Cartera Castigada)",
-      "url": "https://www.bumeran.com.pe/empleos/practicante-profesional-de-recuperaciones-y-cobranzas-cartera-castigada-banco-agropecuario-1118712252.html",
-      "published": "2026-12-28",
-      "summary": "Hace seguimiento a expedientes judiciales de recuperación de créditos, actualiza las matrices de cartera castigada y organiza documentación legal.",
-      "requirements": "Formación · Egresado de Derecho, Economía, Administración o carrera afín.\nIndispensable · Excel intermedio.\nDeseable · Experiencia en cobranzas y manejo de procesos judiciales.",
-      "fit": "Baja",
-      "reason": "El trabajo se centra en expedientes judiciales y cartera castigada. Exige egreso y la aceptación de Sistemas como carrera afín queda por confirmar.",
-      "status": "open",
-      "practiceType": "pro",
-      "education": "Egresado",
-      "location": "San Isidro, Lima",
-      "workMode": "Presencial",
-      "deadline": "",
-      "careers": [
-        "Derecho",
-        "Economía",
-        "Administración"
       ],
       "acceptsRelatedCareers": true
     },
@@ -278,6 +262,28 @@
       "acceptsRelatedCareers": false
     },
     {
+      "title": "Practicante Profesional de Recuperaciones y Cobranzas (Cartera Castigada)",
+      "url": "https://www.bumeran.com.pe/empleos/practicante-profesional-de-recuperaciones-y-cobranzas-cartera-castigada-banco-agropecuario-1118712252.html",
+      "published": "2026-12-28",
+      "summary": "Hace seguimiento a expedientes judiciales de recuperación de créditos, actualiza las matrices de cartera castigada y organiza documentación legal.",
+      "requirements": "Formación · Egresado de Derecho, Economía, Administración o carrera afín.\nIndispensable · Excel intermedio.\nDeseable · Experiencia en cobranzas y manejo de procesos judiciales.",
+      "fit": "Baja",
+      "reason": "El trabajo se centra en expedientes judiciales y cartera castigada. Exige egreso y la aceptación de Sistemas como carrera afín queda por confirmar.",
+      "status": "closed",
+      "evidence": "Bumeran muestra «La empresa finalizó este aviso». Cierre verificado el 31/12/2026.",
+      "practiceType": "pro",
+      "education": "Egresado",
+      "location": "San Isidro, Lima",
+      "workMode": "Presencial",
+      "deadline": "",
+      "careers": [
+        "Derecho",
+        "Economía",
+        "Administración"
+      ],
+      "acceptsRelatedCareers": true
+    },
+    {
       "title": "Practicante Profesional de Recuperaciones y Cobranzas (Cartera Judicial)",
       "url": "https://www.bumeran.com.pe/empleos/practicante-profesional-de-recuperaciones-y-cobranzas-cartera-judicial-banco-agropecuario-1118707844.html",
       "published": "2026-12-22",
@@ -349,8 +355,15 @@
     {
       "date": "2026-12-31",
       "title": "Practicante Profesional de Recuperaciones y Cobranzas (Cartera Castigada)",
+      "change": "Cierre confirmado",
+      "detail": "El aviso publicado el 28/12/2026 muestra «La empresa finalizó este aviso». El aviso con el mismo título y el ID 1118716094 permite postular.",
+      "jobId": "1118712252"
+    },
+    {
+      "date": "2026-12-31",
+      "title": "Practicante Profesional de Recuperaciones y Cobranzas (Cartera Castigada)",
       "change": "Vacante nueva",
-      "detail": "El perfil de Banco Agropecuario mostró «Nuevo · Publicado hace 2 horas» para el ID 1118716094. El aviso original no abrió en la revisión; requisitos y funciones quedaron pendientes de cotejo.",
+      "detail": "Publicado el 31/12/2026 con ID propio. El aviso permite postular. Exige egreso y Excel intermedio y valora experiencia en cobranzas y procesos judiciales.",
       "jobId": "1118716094"
     },
     {
@@ -473,5 +486,5 @@
       "jobId": ""
     }
   ],
-  "historyCount": 18
+  "historyCount": 19
 }
