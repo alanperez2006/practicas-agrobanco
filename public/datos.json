@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "reviewed": "2026-12-30",
+  "reviewed": "2027-01-01",
   "rows": [
     {
       "title": "Practicante Profesional de Recuperaciones y Cobranzas (Cartera Castigada)",
@@ -353,11 +353,25 @@
   ],
   "history": [
     {
-      "date": "2026-12-30",
+      "date": "2027-01-01",
       "title": "Practicante de Logística (Mesa de partes)",
       "change": "Actualización de Bumeran",
-      "detail": "El perfil de Banco Agropecuario mostró «Actualizado hace 2 días», señal inequívoca del 30/12/2026 en esta revisión del 01/01/2027. El aviso original no terminó de cargar para cotejar su contenido; se conserva el registro vigente y queda pendiente esa verificación.",
+      "detail": "El perfil y el aviso muestran «Actualizado hace 2 días» (30/12/2026). Al reintentar el 01/01/2027 se confirmó que permite postular. Los requisitos, las funciones y los datos de postulación coinciden con el registro.",
       "jobId": "1118710510"
+    },
+    {
+      "date": "2027-01-01",
+      "title": "Practicante Profesional de Recuperaciones y Cobranzas (Cartera Castigada)",
+      "change": "Actualización de Bumeran",
+      "detail": "El aviso muestra «Actualizado ayer» (31/12/2026). Sigue cerrado. Los requisitos, las funciones y los datos de postulación coinciden con el registro.",
+      "jobId": "1118712252"
+    },
+    {
+      "date": "2027-01-01",
+      "title": "Practicante Profesional de Recuperaciones y Cobranzas (Cartera Judicial)",
+      "change": "Actualización de Bumeran",
+      "detail": "El aviso muestra «Actualizado hace 2 días» (30/12/2026), después del cierre del 22/12. Sigue cerrado y los requisitos, las funciones y los datos de postulación coinciden con el registro.",
+      "jobId": "1118499638"
     },
     {
       "date": "2026-12-31",
@@ -493,5 +507,5 @@
       "jobId": ""
     }
   ],
-  "historyCount": 20
+  "historyCount": 22
 }
